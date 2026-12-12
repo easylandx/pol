@@ -1,0 +1,1983 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zenit · Instant schedule clarity</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://easylandx.github.io/pol/"><meta name="description" content="See today, this week, this month and the whole year from your Google Calendar.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Zenit">
+<meta property="og:url" content="https://easylandx.github.io/pol/"><meta property="og:title" content="Zenit · Instant schedule clarity">
+<meta property="og:description" content="See today, this week, this month and the whole year from your Google Calendar.">
+<meta property="og:image" content="https://easylandx.github.io/pol/og-image.png?v=4"><meta property="og:image:secure_url" content="https://easylandx.github.io/pol/og-image.png?v=4"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_US">
+<meta property="og:image:alt" content="Zenit: Instant schedule clarity. Calendar with Today, This Week and This Month">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Zenit · Instant schedule clarity"><meta name="twitter:description" content="See today, this week, this month and the whole year from your Google Calendar."><meta name="twitter:image" content="https://easylandx.github.io/pol/og-image.png?v=4">
+<meta name="theme-color" content="#8b3ffc"><meta name="apple-mobile-web-app-title" content="Zenit">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+:root{--bg:#f6f6f4;--card:#fff;--ink:#141414;--mute:#6b6b6b;--line:#e2e2de;--now:#d9480f;color-scheme:light}
+:root.dark{--bg:#000;--card:#121212;--ink:#f2f2f2;--mute:#9a9a9a;--line:#2a2a2a;--now:#ff7a3d;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);height:100dvh;display:flex;flex-direction:column;gap:14px;padding:max(24px,env(safe-area-inset-top)) clamp(18px,3vw,40px) max(24px,env(safe-area-inset-bottom))}
+button,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 14px}
+button{cursor:pointer}button.on,#connect{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--now);outline-offset:2px}
+header,.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+h1{font-size:26px;letter-spacing:-.03em}#date{color:var(--mute);padding-left:6px}
+#clock{display:inline-flex;align-items:center;gap:3px;margin-right:auto;padding:3px 5px;border-radius:8px;background:#0d0d0d;text-decoration:none;line-height:1;box-shadow:0 0 0 1px #2a2a2a}
+#clock:hover{box-shadow:0 0 0 1px #d4ff00}#clock:focus-visible{outline:2px solid #d4ff00;outline-offset:2px}
+#clock .d{position:relative;display:block;width:19px;height:28px;border-radius:4px;background:linear-gradient(#262626 50%,#1a1a1a 50%);color:#d4ff00;font:800 21px/28px "Arial Black",Impact,Arial,sans-serif;text-align:center;font-variant-numeric:tabular-nums;overflow:hidden}
+#clock .d::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#000;opacity:.8}
+#clock .c{color:#d4ff00;font:800 18px/1 Arial,sans-serif;padding:0 1px;transform:translateY(-1px)}
+@media(max-width:560px){#clock .d{width:16px;height:24px;font-size:18px;line-height:24px}}
+.pill.off{opacity:.4;text-decoration:line-through}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:7px}
+#msg:empty{display:none}#msg{color:var(--now)}
+#stats{display:flex;flex-wrap:wrap;gap:6px 32px;border-block:1px solid var(--line);padding:10px 2px;color:var(--mute)}
+#stats b{color:var(--ink);font-size:18px;margin-right:6px}
+main{flex:1;min-height:0;display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;overflow:auto}
+h2{font-size:19px;margin-bottom:8px}h3{font-size:12px;color:var(--mute);margin:18px 0 4px;display:flex;justify-content:space-between;gap:8px}
+.ev{display:grid;grid-template-columns:62px 1fr;gap:10px;width:100%;text-align:left;border:0;border-radius:8px;background:none;padding:9px 8px;position:relative}
+.ev:hover{background:var(--bg)}
+.ev time{color:var(--mute);font-variant-numeric:tabular-nums;font-size:12px}
+.ev span.b{border-left:3px solid var(--c);padding-left:10px;min-width:0;overflow-wrap:anywhere}
+.ev small{display:block;color:var(--mute)}
+.ev.past{opacity:.45}.ev.focus{background:var(--bg);box-shadow:inset 0 0 0 1px var(--ink)}
+.ev.dim{opacity:.18}.ev.hit{background:color-mix(in srgb,var(--c) 18%,transparent)}
+.now{display:flex;align-items:center;gap:8px;color:var(--now);font-size:12px;font-weight:600}.now:after{content:"";flex:1;height:2px;background:var(--now)}
+.empty{color:var(--mute);padding:12px 8px}
+#tabs{display:none}
+dialog{margin:auto 0 auto auto;height:100dvh;max-height:100dvh;width:min(420px,100%);border:0;border-left:1px solid var(--line);background:var(--card);color:var(--ink);padding:32px 28px;overflow:auto;overflow-wrap:anywhere}
+dialog::backdrop{background:#0006}dialog>*+*{margin-top:16px}
+dialog input{width:100%}dialog p{white-space:pre-wrap}a{color:inherit}
+@media(max-width:820px){body{height:auto;min-height:100dvh}main{display:block}section{display:none}section.show{display:block}#tabs{display:flex}#tabs button{flex:1}}
+
+:root{--bg:#fff4fa;--line:#ecd9ee}:root.dark{--bg:#140f24;--card:#201936;--line:#3a2f5c}
+body{height:auto;min-height:100dvh}main{flex:none;height:max(500px,72dvh)}
+h1{color:#8b3ffc}button.on,#connect,#yearbtn{background:linear-gradient(100deg,#8b3ffc,#e8357a);color:#fff;border:0}
+#hero{position:relative;flex:none;height:110px;border-radius:18px;overflow:hidden;background:linear-gradient(100deg,#7b5cff,#ff6f91,#ffb347)}
+#hero.night{background:linear-gradient(100deg,#171449,#4b2a86)}#hero svg{position:absolute;inset:0;width:100%;height:100%}
+#hrow{position:relative;z-index:1;padding:12px 22px 0;display:flex;align-items:center;gap:6px}#hrow .hb{margin-left:0}#hello{color:#fff;font-size:22px;text-shadow:0 1px 6px #0008}
+#stats{border:0;padding:0;gap:10px}#stats span{flex:1;min-width:190px;padding:10px 16px;border-radius:14px;background:#ffe27a;color:#3b2d00}
+#stats span:nth-child(2){background:#9ff0d6}#stats span:nth-child(3){background:#ffc2da}#stats b{color:inherit}
+section{--a:#e8357a;background:color-mix(in srgb,var(--a) 9%,var(--card));border-top:6px solid var(--a)}
+section:nth-child(2){--a:#f08c00}section:nth-child(3){--a:#8b3ffc}section:nth-child(4){--a:#0fa3a3}h2{color:var(--a,#8b3ffc)}section>h2{position:sticky;top:-20px;z-index:5;margin:-20px -20px 8px;padding:20px 20px 8px;background:color-mix(in srgb,var(--a) 9%,var(--card))}@media(max-width:820px){section{overflow:visible}section>h2{top:0}}section>h2{display:flex;align-items:center;flex-wrap:wrap;gap:2px 0}.hb{margin-left:auto;display:flex;gap:6px;padding-left:8px}.hb button{width:28px;height:28px;padding:0;display:grid;place-items:center;font-size:14px;font-weight:700;line-height:1;border:0;color:#fff;background:#8b3ffc}.hb button:hover{background:#7126e0}.hb button[data-hb^=add]{background:#2f9e6f;font-size:18px}.hb button[data-hb^=add]:hover{background:#25805a}.hb button[data-hb=share]{background:#25d366}.hb button[data-hb=share]:hover{background:#1ebe5a}.hb button[data-hb=share] svg{width:16px;height:16px;display:block}.hb button[data-hb=share] path{fill:#fff}#shshare{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;border:0;font-weight:600}#shshare:hover{background:#1ebe5a}#shshare svg{width:20px;height:20px}#shshare path{fill:#fff}#shcard{width:min(460px,100%)}section>h2 small{font-size:13px;font-weight:600;color:var(--mute);margin-left:6px;white-space:nowrap}
+.ev{background:color-mix(in srgb,var(--c) 13%,var(--card));margin-bottom:6px}.ev.hit{background:color-mix(in srgb,var(--c) 40%,var(--card))}
+.empty{text-align:center}.empty:before{content:"🌴";display:block;font-size:48px}
+@media(max-width:820px){main{height:auto}}
+#year{margin:auto;width:min(1100px,100%);border:0;padding:24px}
+#months{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.month{--h:330;padding:12px;border-radius:14px;background:hsl(var(--h) 85% 60% / .14)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-top:6px;text-align:center;font-size:11px}
+.days button{padding:4px 0;border:0;border-radius:6px;background:none;font-size:11px}
+.days button.has{color:#fff;text-shadow:0 1px 2px #000b;font-weight:700}.days button.today{outline:2px solid var(--ink)}.days button.dim{opacity:.2}
+#hero{height:auto;min-height:140px;display:flex;flex-direction:column}#next{position:relative;z-index:1;margin-top:auto;padding:10px 14px 14px 22px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+#next span,#next a{background:#fff;color:#2a1650;border-radius:99px;padding:7px 14px;font-weight:600;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#next a{flex:none;background:#2a1650;color:#fff;text-decoration:none}
+#next span{flex:none;max-width:100%}#next span.more{font-weight:500}#next span.sm{background:#ffe08a}#next span.sa{background:#ffb58f}#next span.se{background:#c9b8ff}
+.slot{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.slot input{width:auto}
+h1{display:flex;align-items:center;gap:10px}h1 svg{width:36px;height:36px;flex:none;border-radius:9px}h1 small{display:block;font-size:11px;font-weight:500;letter-spacing:0;color:var(--mute);margin-top:-2px;white-space:nowrap}
+#elx{display:flex;flex:none;margin-right:-2px}#elx img{width:36px;height:36px;border-radius:9px;display:block}#zlink{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+footer#foot{flex:none;text-align:center;padding:18px 12px 24px;font-size:13px;color:var(--mute)}footer#foot a{color:inherit;font-weight:700;text-decoration:none;border-bottom:1px solid currentColor}footer#foot a:hover{color:#8b3ffc}
+
+#helpbtn{flex:none;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:linear-gradient(135deg,#ffd23f,#ff9f1c);color:#3b2d00;font-weight:800;font-size:18px;line-height:1;box-shadow:0 2px 8px #ff9f1c66}
+#helpbtn:hover{transform:scale(1.1)}
+#helpdlg{width:min(520px,100%)}#helpdlg h2{color:#8b3ffc}#helpdlg h3{display:block;margin:0 0 2px;color:var(--ink);font-size:14px}
+#helpdlg ul{padding-left:20px}#helpdlg li{margin:6px 0}#helpdlg .why{background:linear-gradient(100deg,#8b3ffc22,#e8357a22);border-radius:14px;padding:14px}
+/* Zenit chat */
+#chat{flex:none;display:flex;flex-direction:column;height:clamp(240px,34dvh,330px);border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
+#chath{display:flex;align-items:center;gap:8px;padding:10px 16px 10px 16px;background:linear-gradient(100deg,#8b3ffc,#e8357a);color:#fff;font-weight:600}
+#chath small{margin-left:auto;font-weight:400;opacity:.85}
+#chath button{background:#fff3;color:#fff;border:0;padding:3px 11px 3px 11px;font-size:12px}
+#chatlog{flex:1;min-height:0;overflow:auto;padding:12px 16px 4px 16px;display:flex;flex-direction:column;gap:8px}
+.cm button{font-size:12px;padding:3px 12px;margin-top:8px}
+.cm{max-width:min(640px,88%);padding:8px 13px 8px 13px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.cm.bot{align-self:flex-start;background:var(--bg);border-bottom-left-radius:5px}
+.cm.me{align-self:flex-end;background:#8b3ffc;color:#fff;border-bottom-right-radius:5px}
+.cm.typing{opacity:.55}
+#chatchips{display:flex;flex-wrap:wrap;gap:6px;padding:6px 16px 6px 16px}
+#chatchips button{font-size:12px;padding:4px 11px 4px 11px}
+#chatform{display:flex;gap:8px;padding:4px 12px 12px 12px}
+#chatform input{flex:1;min-width:0}
+#chatsend{background:linear-gradient(100deg,#8b3ffc,#e8357a);color:#fff;border:0}
+
+#lang{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+#lang a{display:inline-flex;align-items:center;padding:3px;border-radius:99px;text-decoration:none;font-weight:600;font-size:13px;color:var(--mute)}
+#lang a:hover{color:var(--ink)}
+#lang a[aria-current="true"]{background:linear-gradient(100deg,#8b3ffc,#e8357a);color:#fff}
+#lang svg{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:0 0 0 1px #0002}
+#sharewa{display:inline-flex;align-items:center;justify-content:center;padding:7px 10px}#sharewa svg{width:18px;height:18px;display:block}
+#askbtn{background:#ffd23f;color:#3b2d00;border:0;font-weight:600}#askbtn:hover{background:#ffc400}
+#wa,#sharewa{background:#25d366;color:#fff;border:0}#wa:hover,#sharewa:hover{background:#1ebe5a}#sharewa path{fill:#fff}
+/* Add event (optional write access) */
+dialog [hidden]{display:none!important}
+dialog select,dialog textarea{width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:7px 14px}
+dialog textarea{resize:vertical;min-height:64px}
+dialog input[type=checkbox]{width:auto}
+dialog label{display:block}dialog label.chk{display:flex;align-items:center;gap:8px}
+#addbtn{background:#2f9e6f;color:#fff;border:0;font-weight:600}#addbtn:hover{background:#25805a}
+#undo{align-self:flex-start}
+#aerr{color:var(--now)}
+#sugbtn,#aideas,#aideas2,.sgc button{background:#8b3ffc;color:#fff;border:0;font-weight:600}#sugbtn:hover,#aideas:hover,#aideas2:hover,.sgc button:hover{background:#7126e0}
+#needcon{margin:auto;height:fit-content;max-height:90dvh;width:min(360px,92vw);border:1px solid var(--line);border-radius:18px}#needcon .row{flex-wrap:wrap}
+#sugcats,#sugout{display:grid;gap:8px}
+.cat{display:grid;grid-template-columns:1fr 64px auto;gap:10px;align-items:center;width:100%;text-align:left;border-radius:14px}
+.cat small{opacity:.8;min-width:78px;text-align:right}
+.bar{height:6px;border-radius:9px;background:var(--line)}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(100deg,#8b3ffc,#e8357a)}
+.cat.on .bar{background:#fff4}.cat.on .bar i{background:#fff}
+.sgc{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.sgc small{display:block;color:var(--mute)}
+html:not([lang=es]) [data-l=es],html[lang=es] [data-l=en]{display:none}
+#helpdlg [data-l]>*+*{margin-top:16px}
+#lang a{cursor:pointer}
+#sugrand,#sugnext,#sugmonth,#sugnextmonth{background:#ffd23f;color:#3b2d00;border:0;font-weight:700}#sugrand:hover,#sugnext:hover,#sugmonth:hover,#sugnextmonth:hover{background:#ffc400}#sugrand:disabled,#sugnext:disabled,#sugmonth:disabled,#sugnextmonth:disabled{opacity:.6;cursor:wait}
+
+.mnow{display:block}
+.feat{margin-top:14px;border:1.5px solid #8b3ffc;background:color-mix(in srgb,#8b3ffc 8%,var(--card));border-radius:14px;padding:14px 16px}.feat h3{font-size:15px;color:var(--ink);margin:0 0 6px}.feat ul{margin-top:8px}
+/* ideas panel: one colour per category */
+.cat,.sgc{--cc:#8b3ffc}
+.cat{border:1.5px solid var(--cc);background:color-mix(in srgb,var(--cc) 12%,var(--card));color:var(--ink)}
+.cat.on{background:var(--cc);border-color:var(--cc);color:#fff}
+.cat .bar i{background:var(--cc)}.cat.on .bar{background:#fff4}.cat.on .bar i{background:#fff}
+.sgc{border-left:5px solid var(--cc);background:color-mix(in srgb,var(--cc) 8%,var(--card))}
+.sgc button,.sgc button:hover{background:var(--cc)}.sgc button:hover{filter:brightness(.9)}
+#sugdone:empty{display:none}#sugdone .sgc{border:2px solid var(--cc);border-left-width:5px}
+#sugout h3 .dot{margin-right:6px}
+/* drag & drop + delete */
+.ev.mv{cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.dragging,body.dragging *{cursor:grabbing!important;-webkit-user-select:none;user-select:none}
+.ev.lift{opacity:.35}
+.dz{border-radius:8px}
+.over{outline:2px dashed var(--now);outline-offset:-2px;background:color-mix(in srgb,var(--now) 12%,transparent)!important}
+.ghost{position:fixed;left:0;top:0;z-index:99;pointer-events:none;max-width:240px;padding:8px 12px;border-radius:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--c);box-shadow:0 8px 24px #0004;font-size:13px}
+.ghost small{display:block;color:var(--mute)}
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:90;display:flex;gap:10px;align-items:stretch;padding:10px clamp(12px,3vw,40px) max(12px,env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 24px #0002}
+#dock[hidden]{display:none}
+#dock .bin{flex:none;display:flex;align-items:center;gap:6px;padding:0 16px;border:2px dashed #c62828;border-radius:12px;color:#c62828;font-weight:600;min-height:54px}
+#dock .bin.over{background:#c6282833!important;outline:none}
+#days{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+#days::-webkit-scrollbar{display:none}
+#days .dd{flex:none;width:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-weight:600;min-height:54px}
+#days .dd i{font-style:normal;font-size:10px;color:var(--mute);font-weight:400;text-transform:uppercase}
+#days .dd.today{border-color:var(--now)}
+#days .mo{flex:none;align-self:center;writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+#toast{position:fixed;z-index:95;left:50%;transform:translateX(-50%);bottom:max(20px,env(safe-area-inset-bottom));display:flex;gap:14px;align-items:center;padding:8px 10px 8px 18px;border-radius:99px;background:var(--ink);color:var(--bg);box-shadow:0 8px 24px #0004;max-width:calc(100vw - 24px)}
+#toast[hidden]{display:none}
+#toast button{background:transparent;color:inherit;border-color:currentColor;padding:4px 12px}
+#bulk .row label{flex:1;min-width:0}#bulk #blist label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);margin:0}
+#bulk #blist small{display:block;color:var(--mute)}#bfoot{position:sticky;bottom:0;background:var(--card);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}#bfoot button{width:100%}
+.pn{display:flex;gap:6px;flex-basis:100%;width:100%;margin-top:8px}.pn button{font-size:14px;padding:4px 14px}.pn{justify-content:space-between}section>h2{flex-wrap:wrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;flex-basis:100%;width:100%;font-size:13px;color:var(--mute)}.key>span{display:inline-flex;align-items:center;gap:5px}
+</style>
+<!-- Pollinations sign-in: keep the one-time code out of the address bar and analytics -->
+<script>
+(function(){var q=new URLSearchParams(location.search);if(!q.has('state'))return;
+window.aiBack={code:q.get('code'),state:q.get('state')};history.replaceState(null,'',location.pathname+location.hash)})();
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C32H6BV2R3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-C32H6BV2R3');
+  function ga(n,p){try{gtag('event',n,p||{})}catch(e){}}
+</script>
+</head>
+<body>
+<header>
+ <a id="elx" href="https://easylandx.github.io" target="_blank" rel="noopener" title="Visit EasyLandX" aria-label="EasyLandX home"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCABgAGADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD9I/ip8VNA+D3hC68ReIbnybSL5I4oxuluJSPlijXuxwfYAEnABr83vjD+2r8QfiZe3EOm6hL4S0FiVjsdLkKSsv8A01nGGY+y7V9qP21fjBcfEv4xahpsNwW0Lw9I+n2kSt8jSg4nl+pcFc/3UHvXz4Tmv2/hzhzD4bDwxWKgpVJK+u0U9tO/d/Jef4/n2fVsRWlh8PLlhHTTr8+xNe39zqEzTXVxNczNy0k0hdj+JJNViaCaaTivv9IqyPitW7sCcUwtQTXU+CPhZ4o+I0pXQdImu4VO17psRwIfeRsDPsMn2rzMfmGEyvDyxWOqxpU47yk1FL5uyOzD4atiqipUIOUnskrv8Dkic0hOK+jtJ/Yn8Q3EKtqPiLTLGQjJjgiknx+Pyinan+xHr0ULGw8TabdyAcJPBJDn2yN2K/KJeMPAiq+x/tOF+/LO3/gXLy/O9j69cGZ84c/1V29Y3+69z5sZqfaX9zp86zWlxNazLyJIJGRh+IINdd4++Dvi74b5fXNIlhtM4F7ARLbk9vnXgfRsGuIJr9NwGZYHN8OsVgK0atKW0otST+auj5qvha+CqOlXg4SXRppn0N8Gv24PiL8L763g1PUZfF/h8ELJYarKXmVf+mU5yyn0Dbl9u9fpj8Jviz4e+M/g218SeG7rz7OX5JIpAFlt5QBuikX+FhkexBBBIINfiMTX0L+w98aLn4XfGnTdMnuCvh/xJImnXkTNhFlY4gl9iHIUn+659q+S4gyChiKMsThoqNSOumia66d+zPq8kzqtRqxoV5Xg9Nen/APGL+9k1C9uLqZt008jSux7sxJJ/M1WJoJppOK/StIqyPz7Vu7AnFMJoJxXVfCrwO/xH8e6RoILJBcS7riReqQqN0h+u0YHuRXmZjj8PleDrY/Fy5adKLlJ9lFXf4I7MLh6mLrQoUleUmkl5t2PU/2dv2dV8drH4k8SRuvh9W/0a0BKtekHkk9RGDxxyxBA4Bz9j2NhbaZZw2lnbxWtrCoSKCFAiIo7ADgUWFjb6ZY29naQrb2tvGsUUKDCoijAUD0AFWK/yG494+zTjvM54vFycaMW/Z07+7CPTTrJr4pbt9kkl/Y/D/D+FyDCqlSV5v4pdW/8uy/UKKs6fpl3qs3k2dvJcydxGM4+p6D8a7jRvhRK+2TVbjyl/wCeFvy34t/hXzWTcL5tn8rYGg3H+Z6RXzenyV35Ht4nH4fCL97LXt1PPHsV1NWtGtxdrMCjQGPeJAeoK45HtXxn+0t+z5YeE7/UtU8JhRHYhX1fR4W3/wBnluQVIzjjlo+SgIPAOB9JftD/ALUmneB1uvB3w08r+1yTBe63Dh/s56FIm53Sdi3Re2T087+DOj3E1osEuZonLPcNL83nu/3y+fvZ6HPUV+55DWxfhTUWYUMV7SbaU6adqTj1TvrKXSMrLlb66o8zO+HqecZdGeY0+R1P4X8/+N9o7Ll+1volr8Ps35VJY3sun31vdwsVmglSVGHZlYMD+YFd38ePhyvwv+JGo6RApXTZMXdjntC+SF/4CQy/8BFeeE1/otlWZ4bOsvo5jhHenWipL0kr6+fRroz+Q8VhauBxE8PVVpQbT9UbZOKYzUM1Rk5r6Vs8RICc19IfsTaQlx4t8R6kygva2McKE9vMkyf0jrlPgV+yt4v+PWbrSpNP07Ro3KTaheXCsVx1CwoTIT9Qo96/QX9n/wDZJ8L/AAKs7t47u68QaneiP7TdXgVYvkzjZEOFHzHqWPvX4x4mVYZtw9i8jwlZRrVVGPVpLmi5Xt/dTVj9E4SwNahmNHMKsP3cbv10drfOxDo3hjU9eYfY7Vnj7yt8qD8T1/Cu+0T4U2tuVk1OY3b9fKjysY+p6n9K7xI1RQqgADgAdBVPWdasfD2l3Wo6ldw2NjaxmWa4ncKkajqSTX8uZH4Z5LlKVXFr29RdZfD8o7f+BNn7diM5xWKfJS91Pot/v/yHJDZ6NZsIlitLaJSzYARVAGST2/E18P8A7T37YsviIXfhPwHdtBpZzFe61CSr3I6GOA9VTsX6t2wOTyX7TP7WN98Vpbjw94beXT/CKttlkOUm1HHd+6x+idT1b0HzrDE08qRoMu5wBX0eY5rGMPq2D92C0utNOy7I/a+EuBo4SKzTOl7y1UHtHrzT8+tunXXRdH4E0B9Y1SMhMohCqMd//rV9jeA/DqaJpMS7QHK88V5N8EvA4URTOnyp0JHU+tfQEcYjRVHAAr+VuMM2+t4j6vTfuxPGzDHyzbHTxr+HaK7RW337v1Pk/wDbs0dB/wAIhqyjEp+02jn1UbHX+bfnXyUWr63/AG79WjFt4P0wNmYvc3TD0XCIP1z+VfIrGv8AQvwUlWfAmA9t/wBPLentZ2P5I41UP7dr8n92/ryo2yc0hOKCcUwtX9BNn5qkWdN1rVPDuoRaho2pXekahEcpd2M7Qyr9GUg19H/CP/gof8SvBF7Z2Xi02vjLRN6pLPdJ5N5EmcFhKgw+OvzKScda+YyaaTmvEzDK8LmMHGtHW2/VejPYwWYYjAyTpS07dD9jNL/ae8GXWjzXuo3FxozRQGcx3MJcSLjP7tkyHyOg4Jz0r4e/aH/aW1n44ambSHzNL8KW8m6203d80pHSWYjhm9F6L2yea5v4AfG/TLXTo/B/i+RYbIDy9P1SQ8QA9IpD2TP3W/h6HjBCfEfwPFpbXGoWZRI0fbNEp+U5OA6Y4weOPfIr+Ms4jnuXYuvlOaQtyaxmk1GrB7SXmvtR6N9rN/1hwBxNw5RzPC/Wo+/iPdpyeqhV09xq2jnf3J6p2a0PPa7L4c+G31jVEk2Fhnav9TXJ2lq95cxwp95zj6e9fT/wV8FLbwx3Dx4VQAuRX5fxDmccuwcpJ+89j9/4zzP2VCOXUn71T4vKP/2z09Ez1LwhoaaNpcUarhsc1vEgDsAPWkACKB2Ar5R/ab/aatfsN54Q8IXguJZgYdQ1SBsoi9GhiYdSejMOAMgckkfj3CvCmacc5tHBYCDd3ec/swj1lJ/kt29EfiGbZthckwrr13tsurfZf1oeKftIfEiP4lfFHUL20l83S7ICwsnB4dEJ3OPZnLEe2K8sJpSaYWr/AFtybKsPkWXUMswitToxUV8la783u/Nn8kYzFVMdiamKq/FNtv5m4zVGTVi/tJdOvbi1mXZNBK8TqezKxBH5iqpOa+n5k1dHh8tnZgea634VfDW/+LnjS18Nabf6dpt1PFLKLjVJ/KhARdxGcEknsAPU9Aa3fgL458DeA/FN/e+PfCJ8YaZLYvDBajafKmJB37WIHIBXPVc5FeaXssU9zM8MPkwM7MkJbdsUk4XJ64HGa4Z1KtSU6UE42WktGrvyv08zuhCnBQqSfNd6x2ennbqbulaxYeHbXxJp1/oVjrVzdwG0tr2WZs2EqyczRbThiQCOeMY7ZB9D8Ea9/anwh1Gxdsy6dMsQBPPls4ZPwHzD8K8Xzmtjw/4pfw5a6vGql1vLYIF7eYrBkJ/X86+N4vyeWbZVVpUVeompL1Wny0ue1kGIpYfOsvxOIdoUa1ObfZRmm/XS50dl8U9O8J+Jnt59Nm1HysB3hlVdp6leR9K9ntf217LRNKW30rwfK0oXAe8vlC59wiZP518iWNs5nkmlJaRmLMx6kk8mtEmvhY+E3DGPp05ZnQdWcUr+/NJvq7KS+4+9z7xDzjMsxrYqjU5FN6KyfLHortdF+Op6j8Sf2kvG3xKgls7vUF0zS5OG0/TQYo3Ho7ZLOPYnHtXlhOfpSE01mr9SyrJstyLDLCZXQjRprpFJfN935u7PzfFYzE4+p7XFVHOXdu4MaYWoZqksbOXUb62tIVLzXEqQoo7szBQPzNeq3ZXZzJNuyPpz9uH4NXPwv+M+o6nBblfD/iOR9Rs5VX5FlY5ni9iHJYD+6496+dia/bn4s/Cbw98Z/Bt14b8SWpns5fnjljIWa3lAO2WNv4WGT7EEgggkV+Zfxo/Ye+I3wuvbifTNNl8YeH1JaO/0qMvMq/8ATWAZZTjqV3L79q+TyDiCjiKEcNiZctSKtrs0tte/dH0Oc5JVo1pV6EbweunT/gHzszUwnNWL2wudOnaG7t5rWZTgxzxsjD8CAarE19xdNXR8la2jAmo2OR7UE0wms2y0hDxTSaKaxrNmqQE0xmoZqks7C51KdYbS2mupm4EcEbOx+gAJrNu2rNEm3ZEBNfR37CXwUuvit8btN1Se2LeHvDUiajeTMvyNKpzBF7lnG4j+6h9RR8FP2EviT8Vr62n1TTZvBvh5iGl1DVoikzJ/0ygOHY+hbavv2r9QvhD8IfDnwS8FWnhnwzaG3soTvlmkIaa5lIG6WVv4mOB7AAAAAAV8RnmeUaNGWHw8uactNOi/zPrcoyipVqRrVo2itdev/AP/2Q==" alt="EasyLandX" width="36" height="36"></a>
+ <h1><a id="zlink" href="https://easylandx.github.io/pol" title="Open Zenit" aria-label="Zenit"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#8b3ffc"/><g fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round"><rect x="129" y="146" width="256" height="239" rx="52"/><path d="M129 215H385M191 101v62M321 101v62"/></g><circle cx="314" cy="313" r="30" fill="#ffd23f"/></svg><span>Zenit<small>Instant schedule clarity</small></span></a></h1><span id="date"></span>
+ <a id="clock" href="https://easylandx.github.io/time/" target="_blank" rel="noopener" title="Open the full clock" aria-label="Current time, open the full clock"><i class="d" style="font-style:normal"></i><i class="d" style="font-style:normal"></i><span class="c">:</span><i class="d" style="font-style:normal"></i><i class="d" style="font-style:normal"></i></a>
+ <div class="seg" id="lang" role="group" aria-label="Language">
+  <a href="#en" hreflang="en" lang="en" aria-current="true" aria-label="English" title="English"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2.5"/><path d="M30 0V30M0 15H60" stroke="#fff" stroke-width="10"/><path d="M30 0V30M0 15H60" stroke="#c8102e" stroke-width="6"/></svg></a>
+  <a href="#es" hreflang="es" lang="es" aria-label="Español" title="Español"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="60" height="30" fill="#c60b1e"/><rect y="7.5" width="60" height="15" fill="#ffc400"/></svg></a>
+ </div>
+ <input id="q" title="Filter every view by title, place, notes or attendee" type="search" placeholder="Search events" aria-label="Search events">
+ <button id="helpbtn" data-help="1" title="Help: what Zenit does and why it is so handy" aria-label="Help">?</button>
+ <button id="sharewa" type="button" title="Invite a friend to use Zenit on WhatsApp" aria-label="Share Zenit on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25d366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></button>
+ <button id="refresh" title="Reload your latest events from Google Calendar">Refresh</button><button id="pocket" title="Use every feature without Google. Everything is saved in this browser">Pocket Mode</button><button id="iobtn" title="Export or import your events as .ics or .json files">Export / Import</button>
+ <button id="install" title="Add Zenit to your home screen like a real app">Install</button><button id="yearbtn" title="See all 12 months at once, colored by calendar">Year view</button>
+ <button id="askbtn" title="Ask for early access with your Google email">Request access</button>
+ <button id="sugbtn" title="Get event ideas for the categories your week is missing">✨ Ideas</button>
+ <button id="bulkbtn" title="Select several events and delete them at once">🗑 Bulk delete</button>
+ <button id="addbtn" title="Add an event to your calendar. Zenit asks for permission the first time">+ Add event</button>
+ <button id="connect" title="Sign in with Google (read-only by default). Click again to disconnect">Connect Google Calendar</button>
+</header>
+<div id="chat" role="region" aria-label="Chat with Zenit">
+ <div id="chath"><span>✨ Zenit</span><small>your calendar assistant</small><button id="aikey" type="button"></button><button id="voice" type="button" title="Turn Zenit's spoken replies on or off" aria-pressed="true">🔊 Voice on</button></div>
+ <div id="chatlog" aria-live="polite"></div>
+ <div id="chatchips"><button type="button" title="Ask Zenit about today" data-ask="What do I have today?">Today</button><button type="button" title="Ask Zenit about your week" data-ask="What does my week look like?">This week</button><button type="button" title="Ask Zenit about this month" data-ask="What is coming up this month?">This month</button><button type="button" title="Ask Zenit for a year overview" data-ask="Give me an overview of my year.">This year</button><button type="button" title="Ask Zenit when you are free" data-ask="When am I free this week?">Free time</button></div>
+ <form id="chatform"><input id="chatin" title="Type a question about your calendar and press Enter" maxlength="300" autocomplete="off" placeholder="Ask Zenit, or type “lunch with Ana tomorrow 2pm”" aria-label="Message Zenit"><button id="chatsend" title="Send your message to Zenit">Send</button></form>
+</div>
+<div id="hero"><svg viewBox="0 0 800 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle id="orb" cx="650" cy="40" r="24" fill="#ffd23f"/>
+<path d="M0 75Q150 25 330 75T800 60V100H0Z" fill="#34c3a6"/><path d="M0 92Q220 55 430 88T800 82V100H0Z" fill="#168f86"/>
+<g fill="#ff5d8f"><circle cx="480" cy="72" r="7"/><circle cx="520" cy="82" r="5"/><circle cx="740" cy="68" r="8"/></g>
+<path d="M480 79v16M520 87v9M740 76v18" stroke="#0d5c57" stroke-width="2"/></svg><div id="hrow"><strong id="hello"></strong><span class="hb"><button type="button" data-hb="ideas" title="Get event ideas for the categories your week is missing" aria-label="Get event ideas for the categories your week is missing">✨</button><button type="button" data-hb="add" title="Add an event to your calendar. Zenit asks for permission the first time" aria-label="Add an event to your calendar. Zenit asks for permission the first time">+</button></span></div><div id="next"></div></div>
+<div class="row" id="pills"></div>
+<div class="row"><input id="kw" title="Type a word to highlight matching events and dim the rest" placeholder="Highlight a keyword" aria-label="Highlight a keyword"><span class="row" id="words"></span></div>
+<div id="msg" role="status"></div>
+<button id="undo" type="button" hidden title="Remove the event you just added">Undo last added event</button>
+<div id="stats"></div>
+<nav class="row" id="tabs"><button data-t="0" class="on" title="Show today">Today</button><button data-t="1" title="Show tomorrow">Tomorrow</button><button data-t="2" title="Show this week">Week</button><button data-t="3" title="Show this month">Month</button></nav>
+<main><section class="show"></section><section></section><section></section><section></section></main>
+<footer id="foot">Created by <a href="https://easylandx.github.io" target="_blank" rel="noopener" title="Visit EasyLandX">EasyLandX</a></footer>
+<dialog id="year" aria-label="Year view"></dialog>
+<dialog id="free" aria-label="Free time">
+ <button title="Close this window" onclick="this.closest('dialog').close()">Close</button><h2>Free time, next 7 days</h2>
+ <div class="row">From <input id="from" type="time" value="09:00" style="width:auto"> to <input id="to" type="time" value="19:00" style="width:auto"></div>
+ <small>Gaps of 30 minutes or more, based on the calendars switched on. All-day events don’t block time. Untick days you don’t want to share.</small>
+ <div id="slots"></div>
+ <div class="row"><button class="on" id="wa" title="Open WhatsApp with your free slots ready to send">Send by WhatsApp</button><button id="copy" title="Copy your free slots as text">Copy</button><span id="copied" role="status"></span></div>
+</dialog>
+<dialog id="how"><h2>Install Zenit</h2><p>iPhone: open this page in Safari, tap Share, then “Add to Home Screen”.
+Android or desktop Chrome: open the browser menu, then choose “Install app” or “Add to Home screen”.</p><button title="Close this window" onclick="this.closest('dialog').close()">Close</button></dialog>
+<dialog id="detail"></dialog>
+<dialog id="bulk" aria-label="Bulk delete">
+<button type="button" onclick="bulk.close()">Close</button>
+<h2>Bulk delete</h2>
+<label>Show<select id="bsrc"><option value="all">All events</option><option value="app">Created with Zenit</option><option value="idea">Titles matching Zenit ideas</option><option value="other">Not tagged by Zenit</option></select></label>
+<input id="bq" type="search" placeholder="Search events" aria-label="Search events">
+<label>Calendar<select id="bcal"></select></label>
+<div class="row"><label>From<input id="bfrom" type="date"></label><label>To<input id="bto" type="date"></label></div>
+<label>Sort<select id="bsort"><option value="date">By event date</option><option value="made">Recently created first</option></select></label>
+<label class="chk"><input id="ball" type="checkbox"><span>Select all shown</span></label>
+<div id="blist"></div>
+<div id="bfoot"><button id="bdel" type="button" class="on"></button></div>
+</dialog>
+<dialog id="helpdlg" aria-label="Help">
+ <button title="Close this window" onclick="this.closest('dialog').close()">Close</button>
+ <div data-l="en"><h2>✨ Welcome to Zenit</h2>
+ <p>Zenit turns your Google Calendar into one colorful, friendly screen. Today, this week, this month and the whole year, all at a glance, plus a chat assistant that answers in plain words.</p>
+<div class="feat"><h3>✨ Ideas for your week</h3>
+<p>The most fun part of Zenit. It looks at your next 7 days, notices which parts of life are getting no attention (health, friends, learning, family, hobbies, focus, self-care, errands) and proposes things to do right inside your free gaps. Every category has its own color.</p>
+<ul>
+ <li>Tap <b>✨ Ideas</b>, choose your categories and tap <b>Add</b> on any idea to review it before it is created.</li>
+ <li><b>Pick what is missing</b> selects the three categories your week has least of. <b>Shuffle ideas</b> brings new ones. <b>Fill my week</b> adds a random mix from the categories you have selected in one go, and <b>Undo all</b> takes it back.</li>
+ <li>After you create an idea you land back on the panel with a confirmation and an Undo, so you can keep going.</li>
+ <li>In the chat, just type “ideas”.</li></ul></div>
+ <div><h3>What you can do</h3><ul>
+  <li><b>Connect Google Calendar</b>: read-only sign-in by default. Zenit only asks for permission to add events if you tap Add event and approve it.</li>
+  <li><b>Add event</b>: create an event in your real Google Calendar (or in Pocket Mode, saved just in this browser). Type a sentence like “Lunch with Ana Tuesday 2pm”. In the chat just write “dentist Friday 5pm” (the word “add” is optional, and Spanish works too: “comida mañana a las 14:30”) and Zenit creates it right away, no form. Undo removes what you just added.</li>
+  <li><b>Today / Tomorrow / This Week / This Month</b>: four live columns with a “Now” line, countdown to your next event and one-tap video-call join.</li>
+  <li><b>Calendar pills</b>: tap a colored pill to hide or show a whole calendar.</li>
+  <li><b>Search and keyword highlight</b>: filter events, or highlight a word and dim the rest.</li>
+  <li><b>Year view</b>: all 12 months with colored days. Tap a day to see its events.</li>
+  <li><b>Zenit chat</b>: ask “What do I have today?” or “When am I free?”. It can read replies aloud (Voice on/off).</li>
+  <li><b>Pocket Mode</b>: use every feature without Google. Add, move and delete events and they are saved in this browser. <b>Export / Import</b> backs them up as .ics or .json, or brings in events from another calendar.</li>
+  <li><b>Install</b> as an app, <b>Refresh</b> and <b>Request access</b> for early access.</li></ul></div>
+ <div class="why"><h3>Why Zenit is so convenient</h3><ul>
+  <li>Everything important in one screen, no clicking through months and weeks.</li>
+  <li>Your calendar is saved in your browser, so it shows instantly even after a reload.</li>
+  <li>Private by design: no server stores your events, only a short text digest goes to the chat, never your Google token.</li>
+  <li>Works on phone, tablet and desktop, and installs like a native app.</li>
+  <li>Sharing availability takes two taps instead of ten messages.</li></ul></div>
+ <small>Tip: hover over any button to see what it does.</small></div>
+ <div data-l="es"><h2>✨ Te damos la bienvenida a Zenit</h2>
+ <p>Zenit convierte tu Google Calendar en una pantalla colorida y amable. Hoy, esta semana, este mes y todo el año de un vistazo, además de un asistente de chat que responde con palabras sencillas.</p>
+<div class="feat"><h3>✨ Ideas para tu semana</h3>
+<p>La parte más divertida de Zenit. Mira tus próximos 7 días, detecta qué áreas de tu vida se están quedando sin atención (salud, amigos, aprendizaje, familia, aficiones, concentración, autocuidado, recados) y propone planes justo en tus huecos libres. Cada categoría tiene su propio color.</p>
+<ul>
+ <li>Pulsa <b>✨ Ideas</b>, elige tus categorías y pulsa <b>Añadir</b> en cualquier idea para revisarla antes de crearla.</li>
+ <li><b>Elegir lo que falta</b> selecciona las tres categorías que menos tiene tu semana. <b>Mezclar ideas</b> trae otras nuevas. <b>Llenar mi semana</b> añade de golpe una mezcla al azar de las categorías que tengas seleccionadas, y <b>Deshacer todo</b> la quita.</li>
+ <li>Al crear una idea vuelves al panel con una confirmación y un Deshacer, para seguir añadiendo.</li>
+ <li>En el chat, escribe “ideas”.</li></ul></div>
+ <div><h3>Qué puedes hacer</h3><ul>
+  <li><b>Conectar Google Calendar</b>: inicio de sesión de solo lectura por defecto. Zenit solo pide permiso para añadir eventos si pulsas Añadir evento y lo aceptas.</li>
+  <li><b>Añadir evento</b>: crea un evento en tu Google Calendar real (o, en modo bolsillo, solo en este navegador). Escribe una frase como “Comida con Ana el martes a las 14:00”. En el chat escribe “dentista viernes 17:00” (la palabra “añade” es opcional, también funciona en inglés) y Zenit lo crea al instante, sin formulario. Deshacer elimina lo que acabas de añadir.</li>
+  <li><b>Hoy / Mañana / Esta semana / Este mes</b>: cuatro columnas en vivo con una línea de “Ahora”, cuenta atrás hasta tu próximo evento y acceso con un toque a la videollamada.</li>
+  <li><b>Etiquetas de calendario</b>: pulsa una etiqueta de color para ocultar o mostrar un calendario entero.</li>
+  <li><b>Búsqueda y resaltado de palabras</b>: filtra eventos, o resalta una palabra y atenúa el resto.</li>
+  <li><b>Vista anual</b>: los 12 meses con los días coloreados. Pulsa un día para ver sus eventos.</li>
+  <li><b>Chat de Zenit</b>: pregunta “¿Qué tengo hoy?” o “¿Cuándo estoy libre?”. Puede leer las respuestas en voz alta (Voz activada/desactivada).</li>
+  <li><b>Modo bolsillo</b>: usa todas las funciones sin Google. Añade, mueve y borra eventos y se guardan en este navegador. <b>Exportar / Importar</b> los copia como .ics o .json, o trae eventos de otro calendario.</li>
+  <li><b>Instalar</b> como app, <b>Actualizar</b> y <b>Solicitar acceso</b> para el acceso anticipado.</li></ul></div>
+ <div class="why"><h3>Por qué Zenit es tan cómodo</h3><ul>
+  <li>Todo lo importante en una sola pantalla, sin navegar por meses y semanas.</li>
+  <li>Tu calendario se guarda en tu navegador, así que aparece al instante incluso tras recargar.</li>
+  <li>Privado por diseño: ningún servidor guarda tus eventos; al chat solo va un breve resumen de texto, nunca tu token de Google.</li>
+  <li>Funciona en móvil, tableta y ordenador, y se instala como una app nativa.</li>
+  <li>Compartir tu disponibilidad lleva dos toques en lugar de diez mensajes.</li></ul></div>
+ <small>Consejo: pasa el ratón por cualquier botón para ver qué hace.</small></div>
+</dialog>
+<dialog id="ask" aria-label="Request access">
+ <h2>Request access</h2>
+ <p>Zenit is in early access. Enter the Google account email that has your calendar and you will be added soon. Then press Connect Google Calendar.</p>
+ <p>When Google shows “hasn’t verified this app”, tap Advanced, then Go to Zenit.</p>
+ <input id="askmail" type="email" inputmode="email" autocomplete="email" placeholder="you@gmail.com" aria-label="Google account email">
+ <input id="asknote" maxlength="200" placeholder="Note (optional)" aria-label="Note">
+ <input id="askhp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px">
+ <small>Only used to give you access to Zenit.</small>
+ <div class="row"><button class="on" id="askgo" title="Send your access request">Send request</button><button title="Close this window" onclick="ask.close()">Close</button></div>
+ <div id="askmsg" role="status"></div>
+</dialog>
+<dialog id="needcon" aria-label="Connect your calendar">
+ <h2>Connect your calendar first</h2>
+ <p>To add events or get ideas, connect Google Calendar, or use Pocket Mode: no Google needed, everything saved in this browser.</p>
+ <div class="row"><button class="on" id="needgo" type="button" title="Sign in with Google">Connect Google Calendar</button><button id="needpocket" type="button" title="Use Zenit without Google, saved in this browser">Pocket Mode</button><button type="button" title="Close this window" onclick="needcon.close()">Close</button></div>
+</dialog>
+<dialog id="shcard" aria-label="Share today">
+ <div class="row"><h2 style="margin-right:auto">Share today</h2><button type="button" title="Close this window" onclick="shcard.close()">Close</button></div>
+ <img id="shimg" alt="Today's plan card" style="width:100%;margin-top:14px;border-radius:14px;border:1px solid var(--line)">
+ <div class="row" style="margin-top:14px"><button id="shshare" type="button" title="Share today's plan on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25d366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp</span></button></div>
+ <p id="shmsg" role="status" style="margin-top:10px;color:var(--mute);font-size:13px"></p>
+</dialog>
+<dialog id="sug" aria-label="Event ideas">
+ <div class="row"><h2 style="margin-right:auto">✨ Ideas for your week</h2><button type="button" title="Close this window" onclick="sug.close()">Close</button></div>
+ <small>Zenit checks what your next 7 days are missing and fits ideas into your free gaps. Choose categories, then tap Add to review an idea before it is created.</small>
+ <div id="sugdone" role="status"></div>
+ <div id="sugcats"></div>
+ <div class="row"><button id="sugneg" type="button" title="Select the categories your week has least of">Pick what is missing</button><button id="sugshuf" type="button" title="Show different ideas and times">🎲 Shuffle ideas</button><button id="sugrand" type="button" title="Add random ideas from the selected categories to your next 7 days, in your free gaps. You can undo them all">⚡ Fill my week</button><button id="sugnext" type="button" title="Add random ideas from the selected categories to next week (Monday to Sunday), in your free gaps. You can undo them all">📅 Fill next week</button><button id="sugmonth" type="button" title="Add one random idea per day from the selected categories to the rest of this month, in your free gaps. You can undo them all">🗓️ Fill my month</button><button id="sugnextmonth" type="button" title="Add one random idea per day from the selected categories to next month, in your free gaps. You can undo them all">🗓️ Fill next month</button></div>
+ <div id="sugout"></div>
+</dialog>
+<dialog id="add" aria-label="Add event">
+ <div id="aform">
+  <h2>Add event</h2>
+  <div id="aquickrow">
+   <label>Quick add<input id="aquick" maxlength="200" autocomplete="off" placeholder="Lunch with Ana Tuesday 2pm" aria-label="Quick add in plain words"></label>
+   <button id="aquickgo" type="button" title="Read the sentence and create the event">Quick add</button>
+   <small>Or fill in the details below.</small>
+  </div>
+  <label>Title<input id="atitle" maxlength="200" autocomplete="off" placeholder="What is it?"></label>
+  <label>Calendar<select id="acal" title="Which calendar to add the event to"></select></label>
+  <label>Date<input id="adate" type="date"></label>
+  <label class="chk"><input id="aallday" type="checkbox"> All day</label>
+  <div class="row" id="atimes">From <input id="astart" type="time" style="width:auto"> to <input id="aend" type="time" style="width:auto"></div>
+  <label>Place (optional)<input id="aloc" maxlength="200" autocomplete="off"></label>
+  <label>Notes (optional)<textarea id="anotes" maxlength="1000"></textarea></label>
+  <label class="chk" id="ameetrow"><input id="ameet" type="checkbox"> Add a Google Meet link</label>
+  <small id="anote"></small>
+  <div id="aerr" role="alert"></div>
+  <div class="row"><button class="on" id="acreate" type="button" title="Create the event">Create event</button><button id="aideas" type="button" title="Get event ideas for the categories your week is missing">✨ Ideas</button><button type="button" title="Close this window" onclick="add.close()">Close</button></div>
+ </div>
+ <div id="adone" hidden></div>
+</dialog>
+<dialog id="iodlg" aria-label="Export and import">
+ <div class="row"><h2 style="margin-right:auto">Export / Import</h2><button type="button" title="Close this window" onclick="iodlg.close()">Close</button></div>
+ <small id="iocount"></small>
+ <div><h3>Export</h3><p>Download your events to back them up or open them in another calendar app.</p></div>
+ <div class="row"><button class="on" id="exics" type="button" title="Download your events as an .ics calendar file">Export .ics</button><button id="exjson" type="button" title="Download your events as a .json file">Export .json</button></div>
+ <div><h3>Import</h3><p>Add events from an .ics or .json file. They are saved in Pocket Mode, in this browser, even if you are connected to Google. Events you already imported are not added twice.</p></div>
+ <div class="row"><button class="on" id="imics" type="button" title="Choose an .ics calendar file to import">Import .ics</button><button id="imjson" type="button" title="Choose a .json file to import">Import .json</button></div>
+ <div><h3>Clear saved data</h3><p>Your Google calendar is also saved in this browser so it shows after a reload, and Pocket Mode events live here too. On a shared device, clear them when you finish.</p></div>
+ <div class="row"><button id="forget" type="button" title="Delete the calendar copy saved in this browser">Forget saved calendar</button><button id="wipe" type="button" title="Delete every event saved in Pocket Mode from this browser">Erase Pocket Mode events</button></div>
+ <input id="ifile" type="file" hidden>
+ <div id="iomsg" role="status"></div>
+</dialog>
+<div id="dock" hidden></div><div id="toast" role="status" hidden></div>
+<script>
+/* TOKEN FLOW (all client-side, no server, no client secret)
+ 1. "Connect" asks Google Identity Services (GIS) for an access token in a Google popup.
+ 2. GIS returns a short-lived token (about 1 hour) with read-only calendar scope.
+    Only when you press "Add event" does Zenit ask for the extra calendar.events scope (incremental consent).
+ 3. The token lives only in the `token` variable. It is never stored, so a reload signs you out here.
+    Your calendars and this year's events ARE saved in localStorage, so they still show after a reload.
+ 4. Each API call sends it as "Authorization: Bearer <token>" directly to googleapis.com.
+ 5. "Disconnect" revokes the token and deletes the saved calendar. */
+const CLIENT_ID='521339335244-qdf2p36gf3nvsl4eke6bvusgcpinsg09.apps.googleusercontent.com';
+const SCOPE='https://www.googleapis.com/auth/calendar.readonly';
+const WRITE_SCOPE='https://www.googleapis.com/auth/calendar.events'; // asked only when you first add an event
+const API='https://www.googleapis.com/calendar/v3/';
+let canWrite=false,lastMade=null;
+const $=s=>document.querySelector(s);
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+let token=null,pocket=false,real={cals:[],events:[]},data=real,word='',shown=[],loadId=0;
+let hidden=new Set;try{hidden=new Set(JSON.parse(store.get('hidden')||'[]'))}catch{}
+
+const ES={
+"Instant schedule clarity":"Claridad al instante",
+"Open the full clock":"Abrir el reloj completo","Current time, open the full clock":"Hora actual, abrir el reloj completo",
+"Created by":"Creado por","Visit EasyLandX":"Visita EasyLandX","EasyLandX home":"Inicio de EasyLandX","Open Zenit":"Abrir Zenit","Language":"Idioma",
+"Filter every view by title, place, notes or attendee":"Filtra todas las vistas por título, lugar, notas o asistente","Search events":"Buscar eventos",
+"Help: what Zenit does and why it is so handy":"Ayuda: qué hace Zenit y por qué es tan práctico","Help":"Ayuda",
+"Invite a friend to use Zenit on WhatsApp":"Invita a un amigo a usar Zenit por WhatsApp","Share Zenit on WhatsApp":"Compartir Zenit por WhatsApp",
+"🗑 Bulk delete":"🗑 Borrar varios","Bulk delete":"Borrar varios","Select several events and delete them at once":"Selecciona varios eventos y bórralos a la vez","Show":"Mostrar","All events":"Todos los eventos","Created with Zenit":"Creados con Zenit","Titles matching Zenit ideas":"Títulos que coinciden con ideas de Zenit","Not tagged by Zenit":"Sin etiqueta de Zenit","To":"Hasta","Sort":"Orden","By event date":"Por fecha del evento","Recently created first":"Creados recientemente primero","Select all shown":"Seleccionar todos los mostrados","Tap again to delete {0}":"Pulsa otra vez para borrar {0}","Delete {0} selected":"Borrar {0} seleccionados","repeats (this date only)":"se repite (solo esta fecha)","created {0}":"creado {0}","No events match.":"Ningún evento coincide.","All calendars":"Todos los calendarios","Deleting {0} of {1}…":"Borrando {0} de {1}…","Deleted {0} events.":"{0} eventos borrados.","Restored {0} events.":"{0} eventos restaurados.","Previous":"Anterior","Next":"Siguiente","Connect to load these dates.":"Conecta para cargar estas fechas.","Back":"Volver","Refresh":"Actualizar","Reload your latest events from Google Calendar":"Recarga tus últimos eventos de Google Calendar",
+"Pocket Mode":"Modo bolsillo","Use every feature without Google. Everything is saved in this browser":"Usa todas las funciones sin Google. Todo se guarda en este navegador",
+"Dark":"Oscuro","Light":"Claro","Switch between light and dark mode":"Cambiar entre modo claro y oscuro",
+"Free time":"Tiempo libre","Find free gaps in the next 7 days and share them":"Encuentra huecos libres en los próximos 7 días y compártelos",
+"Install":"Instalar","Add Zenit to your home screen like a real app":"Añade Zenit a tu pantalla de inicio como una app",
+"Year view":"Vista anual","See all 12 months at once, colored by calendar":"Ve los 12 meses a la vez, coloreados por calendario",
+"Settings":"Ajustes","Settings: Google Client ID and saved data":"Ajustes: ID de cliente de Google y datos guardados",
+"Request access":"Solicitar acceso","Ask for early access with your Google email":"Pide acceso anticipado con tu correo de Google",
+"Get event ideas for the categories your week is missing":"Recibe ideas de eventos para las categorías que le faltan a tu semana",
+"+ Add event":"+ Añadir evento","Add an event to your calendar. Zenit asks for permission the first time":"Añade un evento a tu calendario. Zenit pide permiso la primera vez",
+"Connect Google Calendar":"Conectar Google Calendar","Disconnect":"Desconectar","Sign in with Google (read-only by default). Click again to disconnect":"Inicia sesión con Google (solo lectura por defecto). Pulsa de nuevo para desconectar","Sign in with Google":"Iniciar sesión con Google",
+"Chat with Zenit":"Chat con Zenit","your calendar assistant":"tu asistente de calendario",
+"🔊 Voice on":"🔊 Voz activada","🔇 Voice off":"🔇 Voz desactivada","Turn Zenit's spoken replies on or off":"Activa o desactiva las respuestas habladas de Zenit",
+"Today":"Hoy","Ask Zenit about today":"Pregunta a Zenit por hoy","This week":"Esta semana","Ask Zenit about your week":"Pregunta a Zenit por tu semana",
+"This month":"Este mes","Ask Zenit about this month":"Pregunta a Zenit por este mes","This year":"Este año","Ask Zenit for a year overview":"Pide a Zenit un resumen del año","Ask Zenit when you are free":"Pregunta a Zenit cuándo estás libre",
+"What do I have today?":"¿Qué tengo hoy?","What does my week look like?":"¿Cómo es mi semana?","What is coming up this month?":"¿Qué tengo próximamente este mes?","Give me an overview of my year.":"Dame un resumen de mi año.","When am I free this week?":"¿Cuándo estoy libre esta semana?",
+"Type a question about your calendar and press Enter":"Escribe una pregunta sobre tu calendario y pulsa Intro",
+"Ask Zenit, or type “lunch with Ana tomorrow 2pm”":"Pregunta a Zenit, o escribe “comida con Ana mañana a las 14:00”",
+"Message Zenit":"Mensaje a Zenit","Send your message to Zenit":"Envía tu mensaje a Zenit","Send":"Enviar",
+"Type a word to highlight matching events and dim the rest":"Escribe una palabra para resaltar los eventos que coinciden y atenuar el resto","Highlight a keyword":"Resaltar una palabra",
+"Undo last added event":"Deshacer último evento añadido","Remove the event you just added":"Elimina el evento que acabas de añadir","Undo":"Deshacer",
+"Show today":"Mostrar hoy","Tomorrow":"Mañana","Show tomorrow":"Mostrar mañana","This Week":"Esta semana","Show this week":"Mostrar esta semana","Month":"Mes","Week":"Semana","This Month":"Este mes","Show this month":"Mostrar este mes",
+"Close":"Cerrar","Close this window":"Cerrar esta ventana",
+"Free time, next 7 days":"Tiempo libre, próximos 7 días","From":"De","to":"a",
+"Gaps of 30 minutes or more, based on the calendars switched on. All-day events don’t block time. Untick days you don’t want to share.":"Huecos de 30 minutos o más, según los calendarios activados. Los eventos de todo el día no bloquean tiempo. Desmarca los días que no quieras compartir.",
+"Send by WhatsApp":"Enviar por WhatsApp","Open WhatsApp with your free slots ready to send":"Abre WhatsApp con tus huecos libres listos para enviar","Copy":"Copiar","Copy your free slots as text":"Copia tus huecos libres como texto",
+"Install Zenit":"Instalar Zenit","iPhone: open this page in Safari, tap Share, then “Add to Home Screen”. Android or desktop Chrome: open the browser menu, then choose “Install app” or “Add to Home screen”.":"iPhone: abre esta página en Safari, pulsa Compartir y luego “Añadir a pantalla de inicio”. Android o Chrome de escritorio: abre el menú del navegador y elige “Instalar app” o “Añadir a pantalla de inicio”.",
+"Zenit is in early access. Enter the Google account email that has your calendar and you will be added soon. Then press Connect Google Calendar.":"Zenit está en acceso anticipado. Escribe el correo de la cuenta de Google que tiene tu calendario y te añadiremos pronto. Después pulsa Conectar Google Calendar.",
+"When Google shows “hasn’t verified this app”, tap Advanced, then Go to Zenit.":"Cuando Google muestre “Google no ha verificado esta aplicación”, pulsa Configuración avanzada y luego Ir a Zenit.",
+"Google account email":"Correo de la cuenta de Google","Note (optional)":"Nota (opcional)","Note":"Nota","Only used to give you access to Zenit.":"Solo se usa para darte acceso a Zenit.","Send request":"Enviar solicitud","Send your access request":"Envía tu solicitud de acceso",
+"Connect your calendar first":"Primero conecta tu calendario","Connect your calendar":"Conecta tu calendario","To add events or get ideas, connect Google Calendar, or use Pocket Mode: no Google needed, everything saved in this browser.":"Para añadir eventos o recibir ideas, conecta Google Calendar o usa el modo bolsillo: sin Google y con todo guardado en este navegador.","Use Zenit without Google, saved in this browser":"Usa Zenit sin Google, guardado en este navegador",
+"✨ Ideas for your week":"✨ Ideas para tu semana","Event ideas":"Ideas de eventos",
+"Zenit checks what your next 7 days are missing and fits ideas into your free gaps. Choose categories, then tap Add to review an idea before it is created.":"Zenit comprueba qué les falta a tus próximos 7 días y encaja ideas en tus huecos libres. Elige categorías y pulsa Añadir para revisar una idea antes de crearla.",
+"Pick what is missing":"Elegir lo que falta","Select the categories your week has least of":"Selecciona las categorías que menos tiene tu semana","🎲 Shuffle ideas":"🎲 Mezclar ideas","Show different ideas and times":"Muestra otras ideas y horarios",
+"Add event":"Añadir evento","Quick add":"Añadir rápido","Quick add in plain words":"Añadir rápido con palabras sencillas","Lunch with Ana Tuesday 2pm":"Comida con Ana el martes a las 14:00","Read the sentence and create the event":"Lee la frase y crea el evento","Or fill in the details below.":"O rellena los detalles abajo.",
+"Title":"Título","What is it?":"¿Qué es?","Calendar":"Calendario","Which calendar to add the event to":"A qué calendario añadir el evento","Date":"Fecha","All day":"Todo el día","Place (optional)":"Lugar (opcional)","Notes (optional)":"Notas (opcional)","Add a Google Meet link":"Añadir un enlace de Google Meet","Create event":"Crear evento","Create the event":"Crea el evento",
+"Google OAuth Client ID":"ID de cliente OAuth de Google","Saved only in this browser. Leave empty to use the default.":"Se guarda solo en este navegador. Déjalo vacío para usar el predeterminado.",
+"Your calendar is also saved in this browser so it shows after a reload. On a shared device, forget it when you finish.":"Tu calendario también se guarda en este navegador para mostrarse tras recargar. En un dispositivo compartido, olvídalo al terminar.",
+"Forget saved calendar":"Olvidar calendario guardado","Delete the calendar copy saved in this browser":"Borra la copia del calendario guardada en este navegador","Save Client ID":"Guardar ID de cliente","Save your own Google Client ID in this browser":"Guarda tu propio ID de cliente de Google en este navegador",
+"Showing your saved calendar from {0}. Connect to update it.":"Mostrando tu calendario guardado del {0}. Conecta para actualizarlo.",
+"Session expired. Connect again.":"La sesión ha caducado. Vuelve a conectar.","Google Calendar request failed.":"Ha fallado la solicitud a Google Calendar.",
+"(No title)":"(Sin título)","Loading your calendars…":"Cargando tus calendarios…","Could not load: {0}. Press Refresh to retry.":"No se pudo cargar: {0}. Pulsa Actualizar para reintentar.",
+"Your browser would not save the calendar (storage full or blocked).":"Tu navegador no pudo guardar el calendario (almacenamiento lleno o bloqueado).",
+"Personal":"Personal","Work":"Trabajo","Holidays":"Festivos",
+"Morning run":"Correr por la mañana","Retiro Park":"Parque del Retiro","Team standup":"Reunión diaria del equipo","Design review":"Revisión de diseño","Room 2":"Sala 2","Lunch with Sara":"Comida con Sara","Client call":"Llamada con cliente","Family brunch":"Brunch familiar","Home":"Casa","Yoga class":"Clase de yoga","Studio":"Estudio","Planning workshop":"Taller de planificación","HQ":"Oficina central","Budget call":"Llamada de presupuesto","Dentist appointment":"Cita con el dentista","Project review":"Revisión del proyecto","Quarterly planning":"Planificación trimestral","Christmas Eve":"Nochebuena","Christmas Day":"Navidad","New Year’s Eve":"Nochevieja","Dinner with friends":"Cena con amigos",
+"Book club":"Club de lectura","Monthly review":"Revisión mensual","Planning day":"Día de planificación","Day off":"Día libre",
+"📹 Video":"📹 Vídeo","Connect Google Calendar or try Pocket Mode.":"Conecta Google Calendar o prueba el modo bolsillo.",
+"Show the calendar {0}":"Mostrar el calendario {0}","Hide the calendar {0}":"Ocultar el calendario {0}",
+"Nothing scheduled today.":"Nada programado para hoy.","Nothing scheduled tomorrow.":"Nada programado para mañana.","Nothing else this week.":"Nada más esta semana.","Nothing left this month.":"Nada más este mes.",
+"Now":"Ahora","{0} event":"{0} evento","{0} events":"{0} eventos","Week of {0}":"Semana del {0}",
+"scheduled today":"programado hoy","busiest day left this week":"día con más carga que queda esta semana","events left this month":"eventos que quedan este mes","None":"Ninguno",
+"Highlight events containing {0}":"Resaltar eventos que contienen {0}",
+"Good morning ☀️":"Buenos días ☀️","Good afternoon 🌼":"Buenas tardes 🌼","Good evening 🌙":"Buenas noches 🌙","Good night 🌌":"Buenas noches 🌌",
+"all day":"todo el día","Join video call":"Unirse a la videollamada","Attendees":"Asistentes","No description.":"Sin descripción.","Open in Google Calendar":"Abrir en Google Calendar","This event is saved in this browser only.":"Este evento se guarda solo en este navegador.",
+"Pocket Mode: everything you add is saved in this browser.":"Modo bolsillo: todo lo que añadas se guarda en este navegador.",
+"Google sign-in has not loaded. Check your connection or content blocker, then try again.":"El inicio de sesión de Google no se ha cargado. Revisa tu conexión o el bloqueador de contenido e inténtalo de nuevo.",
+"Calendar access was not granted. Connect again and allow it.":"No se concedió acceso al calendario. Vuelve a conectar y acéptalo.",
+"Allow pop-ups for this site, then connect again.":"Permite las ventanas emergentes de este sitio y vuelve a conectar.","Sign-in was not completed.":"No se completó el inicio de sesión.",
+"Connect first to refresh.":"Conecta primero para actualizar.","Client ID saved.":"ID de cliente guardado.","Saved calendar deleted from this browser.":"Calendario guardado eliminado de este navegador.",
+"Loading {0}…":"Cargando {0}…","Some calendars could not load. Press Refresh.":"No se pudieron cargar algunos calendarios. Pulsa Actualizar.","Connect or try Pocket Mode.":"Conecta o prueba el modo bolsillo.","Connect to see {0}.":"Conecta para ver {0}.",
+"Previous year":"Año anterior","Next year":"Año siguiente","Pick a day to see its events.":"Elige un día para ver sus eventos.","Nothing scheduled.":"Nada programado.",
+"Now: {0} · {1} left":"Ahora: {0} · quedan {1}","{0} in {1}":"{0} en {1}","{0} in {1} day":"{0} en {1} día","{0} in {1} days":"{0} en {1} días","Join":"Unirse",
+"Connect Google Calendar or try Pocket Mode first.":"Primero conecta Google Calendar o prueba el modo bolsillo.","No free gaps in these hours.":"No hay huecos libres en este horario.",
+"I’m free:":"Estoy libre:","Nothing selected.":"Nada seleccionado.","Copied.":"Copiado.","Could not copy.":"No se pudo copiar.",
+"Hi! I use Zenit to see my whole schedule at a glance: instant schedule clarity for Google Calendar. Try it here: https://easylandx.github.io/pol/":"¡Hola! Uso Zenit para ver toda mi agenda de un vistazo: claridad al instante para Google Calendar. Pruébalo aquí: https://easylandx.github.io/pol/",
+"Enter a valid email.":"Escribe un correo válido.","Requests are not set up yet.":"Las solicitudes aún no están configuradas.","Please wait a moment before sending again.":"Espera un momento antes de volver a enviar.",
+"Request sent. Once you are added, press Connect Google Calendar.":"Solicitud enviada. Cuando te añadamos, pulsa Conectar Google Calendar.","Could not send. Check your connection and try again.":"No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.",
+"No calendar you can add to was found. Press Refresh and try again.":"No se encontró ningún calendario en el que puedas añadir. Pulsa Actualizar e inténtalo de nuevo.",
+"Pocket Mode: this event is saved in this browser and never sent to Google.":"Modo bolsillo: este evento se guarda en este navegador y nunca se envía a Google.","The event will be added to your Google Calendar.":"El evento se añadirá a tu Google Calendar.",
+"First time: Google will ask you to allow adding events. Zenit only changes events when you add, move or delete them here, and Undo reverses it.":"Primera vez: Google te pedirá permiso para añadir eventos. Zenit solo cambia eventos cuando los añades, mueves o eliminas aquí, y Deshacer lo revierte.",
+"Give the event a title.":"Ponle un título al evento.","Choose a date.":"Elige una fecha.","Choose a start and end time.":"Elige una hora de inicio y de fin.","The end must be after the start.":"El fin debe ser posterior al inicio.",
+"Permission to add events was not granted. Try again and allow it.":"No se concedió permiso para añadir eventos. Inténtalo de nuevo y acéptalo.","Allow pop-ups for this site, then try again.":"Permite las ventanas emergentes de este sitio e inténtalo de nuevo.","Permission was not completed.":"No se completó el permiso.",
+"Zenit does not have permission to add events yet. Press the button again and allow it.":"Zenit aún no tiene permiso para añadir eventos. Vuelve a pulsar el botón y acéptalo.",
+"Choose a calendar.":"Elige un calendario.","Type something like “Lunch with Ana Tuesday 2pm”.":"Escribe algo como “Comida con Ana el martes a las 14:00”.","Event removed.":"Evento eliminado.",
+"Added ✓":"Añadido ✓","Saved in this browser (Pocket Mode).":"Guardado en este navegador (modo bolsillo).","Remove this event again":"Quita este evento otra vez","Add another":"Añadir otro","Add another event":"Añadir otro evento","Get more event ideas":"Recibe más ideas de eventos",
+"Add":"Añadir","Review and add this event":"Revisa y añade este evento","Remove {0} ideas":"Quitar ideas de {0}","Add {0} ideas":"Añadir ideas de {0}","{0} this week":"{0} esta semana","nothing yet":"nada todavía",
+"Pick a category above. If nothing shows, there is no free gap that fits this week.":"Elige una categoría arriba. Si no aparece nada, no hay ningún hueco libre que encaje esta semana.",
+"Health & fitness":"Salud y deporte","Friends & social":"Amigos y vida social","Learning":"Aprendizaje","Family & home":"Familia y hogar","Fun & hobbies":"Diversión y aficiones","Work & focus":"Trabajo y concentración","Self-care":"Cuidado personal","Errands & chores":"Recados y tareas",
+"Easy run":"Carrera suave","Yoga session":"Sesión de yoga","Walk in the park":"Paseo por el parque","Gym workout":"Entrenamiento en el gimnasio","Swim":"Nadar","Stretch break":"Pausa para estirar",
+"Coffee with a friend":"Café con un amigo","Meal with friends":"Comida con amigos","Call an old friend":"Llamar a un viejo amigo","Board-game night":"Noche de juegos de mesa","Catch-up over a meal":"Ponerse al día comiendo",
+"Read 30 pages":"Leer 30 páginas","Language practice":"Práctica de idiomas","Online course lesson":"Lección de curso online","Try a new recipe":"Probar una receta nueva","Watch a documentary":"Ver un documental",
+"Family meal":"Comida familiar","Call the family":"Llamar a la familia","Family walk":"Paseo en familia","Family movie time":"Cine en familia","Plan the weekend together":"Planear el fin de semana juntos",
+"Visit a museum":"Visitar un museo","Photo walk":"Paseo fotográfico","Play music":"Tocar música","Cinema":"Cine","Draw or paint":"Dibujar o pintar",
+"Deep work block":"Bloque de trabajo profundo","Weekly review":"Revisión semanal","Plan next week":"Planear la próxima semana","Inbox zero":"Bandeja de entrada a cero",
+"Meditation":"Meditación","Quiet reading time":"Rato tranquilo de lectura","Quiet cup of tea":"Té tranquilo","Screen-free hour":"Una hora sin pantallas","Massage":"Masaje",
+"⚡ Fill my week":"⚡ Llenar mi semana","📅 Fill next week":"📅 Llenar la próxima semana","Could not share the image.":"No se pudo compartir la imagen.","Image copied. In WhatsApp, tap and hold the message box and choose Paste.":"Imagen copiada. En WhatsApp, mantén pulsado el cuadro de mensaje y elige Pegar.","Image copied. In WhatsApp, press {0} to paste it in the chat.":"Imagen copiada. En WhatsApp, pulsa {0} para pegarla en el chat.","Image saved. Attach it in WhatsApp.":"Imagen guardada. Adjúntala en WhatsApp.","Share today's plan on WhatsApp":"Compartir el plan de hoy en WhatsApp","Share today":"Compartir hoy","Share today's plan":"Compartir el plan de hoy","📤 Share image":"📤 Compartir imagen","💾 Save image":"💾 Guardar imagen","Hide event titles":"Ocultar títulos","Busy":"Ocupado","+{0} more":"+{0} más","My day with Zenit":"Mi día con Zenit","On a computer, save the image and attach it in WhatsApp.":"En el ordenador, guarda la imagen y adjúntala en WhatsApp.","🗓️ Fill my month":"🗓️ Llenar mi mes","🗓️ Fill next month":"🗓️ Llenar el próximo mes","Add one random idea per day from the selected categories to the rest of this month, in your free gaps. You can undo them all":"Añade una idea al azar por día de las categorías seleccionadas al resto de este mes, en tus huecos libres. Puedes deshacerlas todas","Add one random idea per day from the selected categories to next month, in your free gaps. You can undo them all":"Añade una idea al azar por día de las categorías seleccionadas al próximo mes, en tus huecos libres. Puedes deshacerlas todas","Added {0} ideas to your month ✓":"Se han añadido {0} ideas a tu mes ✓","Added {0} ideas to next month ✓":"Se han añadido {0} ideas al próximo mes ✓","Nothing fit in your free gaps this month.":"No cabe nada en tus huecos libres este mes.","Nothing fit in your free gaps next month.":"No cabe nada en tus huecos libres el próximo mes.","Add random ideas from the selected categories to next week (Monday to Sunday), in your free gaps. You can undo them all":"Añade ideas al azar de las categorías seleccionadas a la próxima semana (de lunes a domingo), en tus huecos libres. Puedes deshacerlas todas","Added {0} ideas to next week ✓":"Se han añadido {0} ideas a la próxima semana ✓","Nothing fit in your free gaps next week.":"No cabe nada en tus huecos libres la próxima semana.","Add random ideas from the selected categories to your next 7 days, in your free gaps. You can undo them all":"Añade ideas al azar de las categorías seleccionadas a tus próximos 7 días, en tus huecos libres. Puedes deshacerlas todas",
+"Adding ideas to your calendar…":"Añadiendo ideas a tu calendario…","Added {0} ideas to your week ✓":"Se han añadido {0} ideas a tu semana ✓","Undo all":"Deshacer todo","Remove all the ideas just added":"Quita todas las ideas que acabas de añadir","Nothing fit in your free gaps this week.":"No cabe nada en tus huecos libres esta semana.","Removed {0} ideas.":"Se han quitado {0} ideas.",
+"Grocery run":"Hacer la compra","Bike ride":"Paseo en bici","Visit a friend":"Visitar a un amigo","Go out for a drink":"Salir a tomar algo","Listen to a podcast":"Escuchar un pódcast","Practice an instrument":"Practicar un instrumento","Cook together":"Cocinar juntos","Board games with the family":"Juegos de mesa en familia","Write in a journal":"Escribir en un diario","Go to a concert":"Ir a un concierto","Tidy your desk":"Ordenar el escritorio","Learn something new for work":"Aprender algo nuevo para el trabajo","Take a bath":"Darse un baño","Gentle stretching":"Estiramientos suaves","Declutter a drawer":"Ordenar un cajón","Water the plants":"Regar las plantas","Morning stretching":"Estiramientos matinales","Jog by the river":"Trotar junto al río","Strength training":"Entrenamiento de fuerza","Dance session":"Sesión de baile","Pilates class":"Clase de pilates","Evening walk":"Paseo vespertino","Foam rolling":"Masaje con foam roller","Video call with a friend":"Videollamada con un amigo","Picnic with friends":"Picnic con amigos","Game night":"Noche de juegos","Surprise someone with a visit":"Sorprender a alguien con una visita","Join a club meetup":"Asistir a un encuentro de un club","Walk and talk with a friend":"Pasear y charlar con un amigo","Host a dinner":"Organizar una cena","Watch a TED talk":"Ver una charla TED","Learn 10 new words":"Aprender 10 palabras nuevas","Take an online class":"Hacer una clase online","Read an article in depth":"Leer un artículo a fondo","Practice a skill":"Practicar una habilidad","Take notes on a book":"Tomar notas de un libro","Study a new topic":"Estudiar un tema nuevo","Family game night":"Noche de juegos en familia","Bake together":"Hornear juntos","Call grandparents":"Llamar a los abuelos","Family bike ride":"Paseo en bici en familia","Look at old photos":"Ver fotos antiguas","Help with homework":"Ayudar con los deberes","Family dinner out":"Cenar fuera en familia","Try a new café":"Probar una cafetería nueva","Karaoke night":"Noche de karaoke","Visit an exhibition":"Visitar una exposición","Watch a favorite film":"Ver una película favorita","Do a puzzle":"Hacer un puzzle","Play video games":"Jugar a videojuegos","Go stargazing":"Observar las estrellas","Clear your to-do list":"Despejar tu lista de tareas","Write a status update":"Escribir un informe de estado","Brainstorm ideas":"Lluvia de ideas","Review goals":"Revisar objetivos","Organize files":"Organizar archivos","Prepare a presentation":"Preparar una presentación","Focus sprint":"Sprint de concentración","Breathing exercises":"Ejercicios de respiración","Walk without phone":"Paseo sin móvil","Listen to calm music":"Escuchar música relajante","Skincare routine":"Rutina de cuidado de la piel","Early night":"Acostarse temprano","Gratitude journaling":"Diario de gratitud","Sit in the sun":"Sentarse al sol","Clean the kitchen":"Limpiar la cocina","Change the bedsheets":"Cambiar las sábanas","Organize the closet":"Ordenar el armario","Take out the recycling":"Sacar el reciclaje","Fix something at home":"Arreglar algo en casa","Plan the week’s meals":"Planear las comidas de la semana","Return a package":"Devolver un paquete","Prepare tomorrow’s priorities":"Preparar las prioridades de mañana","Meal prep":"Preparar comidas","Tidy up":"Ordenar","Laundry":"Colada","Pay bills":"Pagar facturas",
+"Hi, I’m Zenit 👋 Connect Google Calendar or try Pocket Mode, and I’ll go through your day, week, month and year with you.":"Hola, soy Zenit 👋 Conecta Google Calendar o prueba el modo bolsillo y repasaré contigo tu día, tu semana, tu mes y tu año.",
+"Hello! Greet me warmly in one short line, then remind me of today’s events and anything important coming up this week. Keep it brief.":"¡Hola! Salúdame con calidez en una sola línea corta y luego recuérdame los eventos de hoy y lo importante de esta semana. Sé breve. Responde en español.",
+"I could not reach my brain just now. Please try again in a moment.":"No he podido conectar con mi cerebro ahora mismo. Inténtalo de nuevo en un momento.",
+"Here are ideas that fit your free gaps this week.":"Aquí tienes ideas que encajan en tus huecos libres de esta semana.",
+"Connect Google Calendar or turn on Pocket Mode first, then ask me anything about your events.":"Primero conecta Google Calendar o activa el modo bolsillo y luego pregúntame lo que quieras sobre tus eventos.",
+"Export / Import":"Exportar / Importar",
+"Export or import your events as .ics or .json files":"Exporta o importa tus eventos como archivos .ics o .json",
+"Export and import":"Exportar e importar",
+"Export":"Exportar",
+"Import":"Importar",
+"Download your events to back them up or open them in another calendar app.":"Descarga tus eventos para hacer una copia o abrirlos en otra app de calendario.",
+"Download your events as an .ics calendar file":"Descarga tus eventos como archivo de calendario .ics",
+"Download your events as a .json file":"Descarga tus eventos como archivo .json",
+"Export .ics":"Exportar .ics",
+"Export .json":"Exportar .json",
+"Import .ics":"Importar .ics",
+"Import .json":"Importar .json",
+"Add events from an .ics or .json file. They are saved in Pocket Mode, in this browser, even if you are connected to Google. Events you already imported are not added twice.":"Añade eventos desde un archivo .ics o .json. Se guardan en el modo bolsillo, en este navegador, aunque estés conectado a Google. Los eventos que ya importaste no se añaden dos veces.",
+"Choose an .ics calendar file to import":"Elige un archivo de calendario .ics para importar",
+"Choose a .json file to import":"Elige un archivo .json para importar",
+"Pocket Mode events are saved only in this browser too. Use Export / Import to keep a backup.":"Los eventos del modo bolsillo también se guardan solo en este navegador. Usa Exportar / Importar para hacer una copia.",
+"Erase Pocket Mode events":"Borrar eventos del modo bolsillo",
+"Delete every event saved in Pocket Mode from this browser":"Borra de este navegador todos los eventos guardados en el modo bolsillo",
+"Delete every event saved in Pocket Mode from this browser?":"¿Borrar de este navegador todos los eventos guardados en el modo bolsillo?",
+"Pocket Mode events erased from this browser.":"Eventos del modo bolsillo borrados de este navegador.",
+"Your browser would not save the events (storage full or blocked).":"Tu navegador no pudo guardar los eventos (almacenamiento lleno o bloqueado).",
+"Could not read a title and a day from that. Try “Lunch with Ana Tuesday 2pm”, or fill in the details below.":"No he podido leer un título y un día. Prueba “Comida con Ana el martes a las 14:00” o rellena los detalles de abajo.",
+"There are no events to export yet.":"Todavía no hay eventos para exportar.",
+"Exported {0}.":"Exportados: {0}.",
+"Imported {0}.":"Importados: {0}.",
+"{0} were already in Pocket Mode.":"{0} ya estaban en el modo bolsillo.",
+"That file is too large (8 MB maximum).":"Ese archivo es demasiado grande (máximo 8 MB).",
+"That file is not a valid .ics or .json calendar.":"Ese archivo no es un calendario .ics o .json válido.",
+"No events were found in that file.":"No se encontraron eventos en ese archivo.",
+"Imported":"Importado","Clear saved data":"Borrar datos guardados","Your Google calendar is also saved in this browser so it shows after a reload, and Pocket Mode events live here too. On a shared device, clear them when you finish.":"Tu calendario de Google también se guarda en este navegador para que aparezca tras recargar, y los eventos del modo bolsillo viven aquí. En un dispositivo compartido, bórralos al terminar.",
+"Family":"Familia"
+};
+let LANG=store.get('lang')||((navigator.language||'').toLowerCase().startsWith('es')?'es':'en');
+if(LANG!=='es')LANG='en';
+const LOC=()=>LANG==='es'?'es-ES':'en-US';
+const tr=(s,...a)=>{let v=(LANG==='es'&&ES[s])||s;a.forEach((x,i)=>{v=v.split('{'+i+'}').join(x)});return v};
+const nev=n=>tr(n===1?'{0} event':'{0} events',n);
+
+
+const day=(d,n=0)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const monday=d=>day(d,-((d.getDay()+6)%7));
+const fmt=(d,o)=>d.toLocaleDateString(LOC(),o);
+const ord=n=>LANG==='es'?''+n:n+(['th','st','nd','rd'][n%100>=11&&n%100<=13?0:n%10<4?n%10:0]);
+const dayHd=d=>fmt(d,{weekday:'long'})+' '+ord(d.getDate());
+const rangeHd=(a,b)=>a.getMonth()===b.getMonth()?ord(a.getDate())+' – '+ord(b.getDate()):fmt(a,{month:'short'})+' '+ord(a.getDate())+' – '+fmt(b,{month:'short'})+' '+ord(b.getDate());
+const hd=(l,x,k='add',extra='')=>'<h2>'+l+'<small>'+x+'</small><span class="hb">'+extra+'<button type="button" data-hb="ideas" title="'+esc(tr('Get event ideas for the categories your week is missing'))+'" aria-label="'+esc(tr('Get event ideas for the categories your week is missing'))+'">✨</button><button type="button" data-hb="'+k+'" title="'+esc(tr('Add an event to your calendar. Zenit asks for permission the first time'))+'" aria-label="'+esc(tr('Add an event to your calendar. Zenit asks for permission the first time'))+'">+</button></span></h2>';
+const short=d=>fmt(d,{weekday:'short',month:'short',day:'numeric'});
+const time=d=>d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+const dur=ms=>{const m=Math.round(ms/6e4),h=Math.floor(m/60);return h?h+'h'+(m%60?' '+m%60+'m':''):m+'m'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const url=u=>/^https:\/\//i.test(u||'')?u:'';
+const on=(e,a,b)=>e.s<b&&(e.e>a||e.s>=a);
+const plain=h=>new DOMParser().parseFromString(String(h||'').replace(/<br\s*\/?>|<\/(p|li|div)>/gi,'$&\n'),'text/html').body.textContent.trim();
+const say=t=>$('#msg').textContent=t||'';
+function needConnect(){$('#needcon').showModal()}
+$('#needgo').onclick=()=>{$('#needcon').close();document.querySelectorAll('dialog[open]').forEach(d=>d.close());$('#connect').click()};
+$('#needpocket').onclick=()=>{$('#needcon').close();document.querySelectorAll('dialog[open]').forEach(d=>d.close());$('#pocket').click()};
+
+/* Saved copy of the calendar, kept in this browser until Disconnect or "Forget saved calendar". */
+const SAVED='zenit-cal';let savedAt=0;
+function saveCal(){
+  savedAt=Date.now();
+  const pack=lean=>JSON.stringify({at:savedAt,cals:real.cals,events:real.events.map(e=>({...e,cal:e.cal.id,s:+e.s,e:+e.e,desc:lean?'':e.desc.slice(0,1000),att:lean?[]:e.att.slice(0,30)}))});
+  for(const lean of[false,true])try{localStorage.setItem(SAVED,pack(lean));return true}catch{} // if storage is full, retry without descriptions and attendees
+  forgetCal();return false;
+}
+function forgetCal(){try{localStorage.removeItem(SAVED)}catch{}savedAt=0}
+function restoreCal(){
+  try{
+    const j=JSON.parse(store.get(SAVED));if(!j?.cals?.length)return;
+    const byId=new Map(j.cals.map(c=>[c.id,c]));
+    const events=j.events.map(e=>({...e,cal:byId.get(e.cal),s:new Date(e.s),e:new Date(e.e)})).filter(e=>e.cal);
+    real={cals:j.cals,events};data=real;savedAt=j.at;
+    const y=new Date(savedAt).getFullYear();yc={[y]:events};cy={y,at:0,events};
+  }catch{forgetCal()}
+}
+const savedWhen=()=>short(new Date(savedAt))+', '+time(new Date(savedAt));
+const savedNote=()=>!token&&savedAt?tr('Showing your saved calendar from {0}. Connect to update it.',savedWhen()):'';
+function clearReal(){loadId++;forgetCal();real={cals:[],events:[]};yc={};cy={y:0,at:0,events:[]};pick=null;yerr='';setPocket(pocket)}
+
+async function api(path,params){
+  let items=[],page='';
+  do{
+    const r=await fetch(API+path+'?'+new URLSearchParams({...params,...(page&&{pageToken:page})}),{headers:{Authorization:'Bearer '+token}});
+    const j=await r.json();
+    if(!r.ok){if(r.status===401){token=null;status()}throw Error(r.status===401?tr('Session expired. Connect again.'):j.error?.message||tr('Google Calendar request failed.'))}
+    items.push(...(j.items||[]));page=j.nextPageToken;
+  }while(page);
+  return items;
+}
+// Events made here carry their category emoji in the Google title; the app hides it because it draws its own.
+const MARK=/^(?:🏃|🥂|📚|🏡|🎨|🎯|🧘|🛒|✦)\s*/u;
+const marked=(title,loc)=>{const t=title.replace(MARK,''),k=catOf({title:t,loc:loc||''});return(k?CATS[k].i:'✦')+' '+t};
+function parse(v,cal){
+  const allDay=!!v.start.date,at=x=>new Date(x.date?x.date+'T00:00':x.dateTime);
+  const video=v.hangoutLink||v.conferenceData?.entryPoints?.find(p=>p.entryPointType==='video')?.uri||(v.location||'').match(/https:\/\/\S*(zoom|teams|meet|webex)\S*/i)?.[0];
+  return{cal,gid:v.id,gc:v.colorId||'',app:v.extendedProperties?.private?.zenit==='1',made:v.created||'',rec:!!v.recurringEventId,allDay,free:v.transparency==='transparent',s:at(v.start),e:at(v.end),title:(v.extendedProperties?.private?.zenit==='1'?v.summary?.replace(MARK,''):v.summary)||tr('(No title)'),loc:v.location||'',desc:plain(v.description),att:(v.attendees||[]).map(a=>a.displayName||a.email),video:url(video),link:url(v.htmlLink)};
+}
+async function load(){
+  if(!token)return;
+  const id=++loadId,now=new Date;say(tr('Loading your calendars…'));
+  // The whole year, so the saved copy covers it; extended a week into January at year end.
+  const y=now.getFullYear(),end=new Date(Math.max(new Date(y+1,0,1),day(now,14),new Date(y,now.getMonth()+2,1)));
+  try{
+    const cals=(await api('users/me/calendarList')).filter(c=>c.selected||c.primary)
+      .map(c=>({id:c.id,name:c.summaryOverride||c.summary,color:c.backgroundColor||'#777',role:c.accessRole,primary:!!c.primary}));
+    const res=await Promise.allSettled(cals.map(c=>api('calendars/'+encodeURIComponent(c.id)+'/events',
+      {timeMin:new Date(y,0,1).toISOString(),timeMax:end.toISOString(),singleEvents:true,orderBy:'startTime',maxResults:2500})));
+    if(id!==loadId||!token)return;
+    const events=res.flatMap((r,i)=>r.status==='fulfilled'?r.value.filter(v=>v.status!=='cancelled'&&!v.attendees?.some(a=>a.self&&a.responseStatus==='declined')).map(v=>parse(v,cals[i])):[]);
+    const failed=cals.filter((c,i)=>res[i].status==='rejected'),bad=failed.map(c=>c.name);
+    // A calendar that failed keeps its previously saved events.
+    for(const c of failed)events.push(...real.events.filter(e=>e.cal.id===c.id).map(e=>({...e,cal:c})));
+    real={cals,events};yc={[y]:events};cy={y,at:Date.now(),events};if(!pocket)data=real;
+    const kept=saveCal();
+    say(bad.length?tr('Could not load: {0}. Press Refresh to retry.',bad.join(', ')):kept?'':tr('Your browser would not save the calendar (storage full or blocked).'));render();
+  }catch(e){say(e.message)}
+}
+/* POCKET MODE: a full calendar kept only in this browser (localStorage). No Google, no sign-in. */
+const POCKET='zenit-pocket',PDEF={'p-personal':['Personal','#2f7d5b'],'p-work':['Work','#2563c9'],'p-family':['Family','#c2410c']};
+let local={cals:[],events:[]};
+const uid=()=>'zp-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const h36=s=>{let h=5381;for(const c of String(s))h=((h*33)^c.codePointAt(0))>>>0;return h.toString(36)};
+const defCals=()=>Object.entries(PDEF).map(([id,[name,color]],i)=>({id,name:tr(name),color,role:'owner',primary:!i}));
+function nameCals(){for(const c of local.cals)if(PDEF[c.id])c.name=tr(PDEF[c.id][0])}
+function loadLocal(){
+  let j=null;try{j=JSON.parse(store.get(POCKET))}catch{}
+  if(j&&Array.isArray(j.cals)&&j.cals.length){
+    const byId=new Map(j.cals.map(c=>[c.id,c]));
+    local={cals:j.cals,events:(j.events||[]).map(e=>({...e,cal:byId.get(e.cal),s:new Date(e.s),e:new Date(e.e),title:e.title||'',loc:e.loc||'',desc:e.desc||'',att:e.att||[]})).filter(e=>e.cal&&!isNaN(e.s)&&!isNaN(e.e))};
+  }else local={cals:defCals(),events:[]};
+  nameCals();
+}
+function saveLocal(){
+  try{localStorage.setItem(POCKET,JSON.stringify({v:1,cals:local.cals,events:local.events.map(e=>({...e,cal:e.cal.id,s:+e.s,e:+e.e}))}));return true}
+  catch{say(tr('Your browser would not save the events (storage full or blocked).'));return false}
+}
+function persist(){return pocket?saveLocal():saveCal()}
+const GC={'1':'#7986cb','2':'#33b679','3':'#8e24aa','4':'#e67c73','5':'#f6bf26','6':'#f4511e','7':'#039be5','8':'#616161','9':'#3f51b5','10':'#0b8043','11':'#d50000'};
+const colorOf=e=>GC[e.gc]||CATS[catOf(e)]?.c||e.cal.color; // a colour set in Google wins
+function row(e,when,cls=''){
+  const k=catOf(e),color=colorOf(e);
+  const i=shown.push(e)-1,hay=(e.title+' '+e.loc+' '+e.desc).toLowerCase();
+  if(word)cls+=hay.includes(word)?' hit':' dim';
+  const meta=[e.allDay?tr('All day'):dur(e.e-e.s),e.video?tr('📹 Video'):'',e.app?'✦ Zenit':'',e.loc&&!e.loc.startsWith('http')?'📍 '+esc(e.loc):''].filter(Boolean).join(' · ');
+  if(editable(e))cls+=' mv';
+  return`<button class="ev ${cls}" title="Open event details" data-i="${i}" style="--c:${esc(color)}"><time>${when}</time><span class="b">${k?CATS[k].i+' ':''}${esc(e.title)}<small>${meta}</small></span></button>`;
+}
+const range=e=>e.allDay?tr('All day'):time(e.s)+'<br>'+time(e.e);
+const none=t=>`<p class="empty">${data.cals.length?t:tr('Connect Google Calendar or try Pocket Mode.')}</p>`;
+function busy(list,a,b){ // merged timed hours, so overlaps count once
+  let total=0,last=a;
+  for(const e of list)if(!e.allDay){const s=Math.max(e.s,last),f=Math.min(e.e,b);if(f>s){total+=f-s;last=f}}
+  return total;
+}
+var mKey='',pend={2:false,3:false};
+function anchorCol(i){
+  const c=document.querySelectorAll('section')[i],a=c&&c.querySelector('[data-mnow]');
+  if(!a||!c.offsetHeight)return; // hidden (phone tab): done when the tab opens
+  const h=c.querySelector('h2');c.scrollTop=a.getBoundingClientRect().top-c.getBoundingClientRect().top+c.scrollTop-14-(h?h.offsetHeight:0);pend[i]=false;
+}
+/* Previous / next for the Tomorrow (1), Week (2) and Month (3) columns. */
+const off={1:0,2:0,3:0};let got={for:null,m:new Set},nerr='';
+function need(a,b){ // fetch months outside the range load() already covers
+  if(pocket)return;
+  const at=new Date(savedAt||Date.now()),y=at.getFullYear(),lo=new Date(y,0,1),hi=new Date(Math.max(new Date(y+1,0,1),day(at,14),new Date(y,at.getMonth()+2,1)));
+  if(got.for!==real)got={for:real,m:new Set};
+  for(let m=new Date(a.getFullYear(),a.getMonth(),1);m<b;m=new Date(m.getFullYear(),m.getMonth()+1,1)){
+    const end=new Date(m.getFullYear(),m.getMonth()+1,1),k=dkey(m),store0=got;
+    if((m>=lo&&end<=hi)||store0.m.has(k))continue;
+    if(!token){nerr=tr('Connect to load these dates.');continue}
+    store0.m.add(k);const into=real;
+    Promise.all(into.cals.map(c=>api('calendars/'+encodeURIComponent(c.id)+'/events',{timeMin:m.toISOString(),timeMax:end.toISOString(),singleEvents:true,orderBy:'startTime',maxResults:2500})
+      .then(r=>r.filter(v=>v.status!=='cancelled'&&!v.attendees?.some(x=>x.self&&x.responseStatus==='declined')).map(v=>parse(v,c))))).then(res=>{
+      if(into!==real)return;
+      const have=new Set(into.events.map(e=>e.cal.id+'|'+e.gid));
+      into.events.push(...res.flat().filter(e=>!have.has(e.cal.id+'|'+e.gid)));render();
+    }).catch(err=>{store0.m.delete(k);say(err.message)});
+  }
+}
+function pnav(c,i,now){
+  const h=c.querySelector('h2');if(!h)return;const n=document.createElement('div');n.className='pn';
+  const b=(v,txt,label)=>`<button type="button" data-nav="${i}" data-n="${v}" aria-label="${esc(tr(label))}" title="${esc(tr(label))}">${txt}</button>`;
+  n.innerHTML=b(-1,'‹','Previous')+(off[i]?b(0,'↩ '+esc(tr('Back')),now):'')+b(1,'›','Next');h.append(n);
+}
+const weekOfMonth=d=>{const t=day(d,3);return tr('Week')+' '+Math.ceil(t.getDate()/7)+' · '+fmt(t,{month:'short'})}; // a week belongs to the month holding its Thursday
+function render(){
+  const now=new Date,t0=day(now),t1=day(now,1),tx=day(now,1+off[1]),ws=day(monday(now),7*off[2]),wEnd=day(ws,7),mStart=new Date(now.getFullYear(),now.getMonth()+off[3],1),mEnd=new Date(mStart.getFullYear(),mStart.getMonth()+1,1),q=$('#q').value.trim().toLowerCase();
+  nerr='';if(off[1])need(tx,day(tx,1));if(off[2])need(ws,wEnd);if(off[3])need(mStart,mEnd);
+  shown=[];$('#date').textContent=fmt(now,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  $('#pills').innerHTML=data.cals.map((c,i)=>`<button class="pill ${hidden.has(c.id)?'off':''}" title="${esc(tr(hidden.has(c.id)?'Show the calendar {0}':'Hide the calendar {0}',c.name))}" data-c="${i}" aria-pressed="${!hidden.has(c.id)}" style="--c:${esc(c.color)}"><span class="dot"></span>${esc(c.name)}</button>`).join('');
+  const used=new Set(data.events.map(catOf)); // colour key for the categories present
+  $('#pills').insertAdjacentHTML('beforeend',`<div class="key">${Object.keys(CATS).filter(k=>used.has(k)).map(k=>`<span style="--c:${CATS[k].c}"><span class="dot"></span>${CATS[k].i} ${esc(tr(CATS[k].n))}</span>`).join('')}</div>`);
+  const all=data.events.filter(e=>!hidden.has(e.cal.id)&&(!q||[e.title,e.loc,e.desc,...e.att].join(' ').toLowerCase().includes(q))).sort((a,b)=>a.s-b.s);
+
+  const today=all.filter(e=>on(e,t0,t1)),focus=today.find(e=>!e.allDay&&e.e>now);
+  let html='',marked=false;const mark=`<div class="now">${tr('Now')} ${time(now)}</div>`;
+  for(const e of today){
+    if(!marked&&!e.allDay&&e.s>now){html+=mark;marked=true}
+    html+=row(e,range(e),(!e.allDay&&e.e<=now?'past':'')+(e===focus?' focus':''));
+  }
+  if(!marked)html+=mark;
+  const col=document.querySelectorAll('section');
+  col[0].innerHTML=hd(tr('Today'),dayHd(t0),'add','<button type="button" data-hb="share" title="'+esc(tr('Share today\'s plan on WhatsApp'))+'" aria-label="'+esc(tr('Share today\'s plan on WhatsApp'))+'">'+$('#sharewa').innerHTML+'</button>')+html+(today.length?'':none(tr('Nothing scheduled today.')));col[0].dataset.day=dkey(t0);
+
+  const tmr=all.filter(e=>on(e,tx,day(tx,1)));let th='';
+  for(const e of tmr)th+=row(e,range(e));
+  col[1].innerHTML=hd(off[1]?fmt(tx,{weekday:'long'}):tr('Tomorrow'),dayHd(tx),'addtmr')+th+(tmr.length?'':none(off[1]?nerr||tr('No events match.'):tr('Nothing scheduled tomorrow.')));col[1].dataset.day=dkey(tx);pnav(col[1],1,'Tomorrow');
+
+  // Whole week, Monday to Sunday, including today and tomorrow; the column opens scrolled to today, earlier days sit above.
+  let week='',best=null,wAnch=false;const keepW=col[2].scrollTop;
+  for(let d=monday(now);d<day(monday(now),7);d=day(d,1)){ // stats always describe the real current week
+    const l=all.filter(e=>on(e,d,day(d,1)));
+    if(d>=t0&&l.length){const h=busy(l,d,day(d,1));if(!best||h>best.h||(h===best.h&&l.length>best.n))best={d,h,n:l.length}}
+  }
+  for(let d=ws;d<wEnd;d=day(d,1)){
+    const list=all.filter(e=>on(e,d,day(d,1)));
+    if(!list.length&&+d!==+t0&&+d!==+t1)continue; // days without events stay hidden, as before (today and tomorrow always show)
+    let mark='';if(!off[2]&&!wAnch&&d>=t0){wAnch=true;mark='<span class="mnow" data-mnow></span>'}
+    week+=mark+`<div class="dz" data-day="${dkey(d)}"><h3><span>${short(d)}${+d===+t0?' · '+esc(tr('Today')):+d===+t1?' · '+esc(tr('Tomorrow')):''}</span><span>${nev(list.length)}</span></h3>`+list.map(e=>row(e,range(e),d<t0||(+d===+t0&&!e.allDay&&e.e<=now)?'past':'')).join('')+'</div>';
+  }
+  if(off[2]){if(!week)week=none(nerr||tr('No events match.'))}else if(!wAnch)week+='<span class="mnow" data-mnow></span>'+none(tr('Nothing else this week.'));
+  col[2].innerHTML=hd(weekOfMonth(ws),rangeHd(ws,day(wEnd,-1)))+week;pnav(col[2],2,'This week');
+
+  // The whole month is listed, but the column opens scrolled to today; scroll up for earlier days.
+  const month=all.filter(e=>e.e>mStart&&e.s<mEnd),left=all.filter(e=>e.e>now&&e.s<new Date(now.getFullYear(),now.getMonth()+1,1));let out='',group=0,anch=false;
+  for(const e of month){
+    const d=e.s<mStart?mStart:e.s,w=+monday(d);let mark='';
+    if(!off[3]&&!anch&&d>=t0){anch=true;mark='<span class="mnow" data-mnow></span>'}
+    if(w!==group){group=w;out+=mark+`<h3>${esc(tr('Week of {0}',fmt(monday(d),{month:'short',day:'numeric'})))}</h3>`}else out+=mark;
+    out+=row(e,fmt(d,{weekday:'short'})+' '+d.getDate()+(e.allDay?'':'<br>'+time(e.s)),e.e<=now?'past':'');
+  }
+  if(off[3]){if(!out)out=none(nerr||tr('No events match.'))}else if(!anch)out+='<span class="mnow" data-mnow></span>'+none(tr('Nothing left this month.'));
+  const mkey=dkey(t0)+(pocket?'d':'r')+LANG+(data.events.length?1:0),keepM=col[3].scrollTop;
+  col[3].innerHTML=hd(fmt(mStart,mStart.getFullYear()===now.getFullYear()?{month:'long'}:{month:'long',year:'numeric'}),ord(1)+' – '+ord(day(mEnd,-1).getDate()))+out;pnav(col[3],3,'This month');
+  if(mkey!==mKey){mKey=mkey;pend[2]=pend[3]=true}
+  for(const i of [2,3])if(pend[i])anchorCol(i);else col[i].scrollTop=i===2?keepW:keepM;
+
+  $('#stats').innerHTML=`<span><b>${dur(busy(today,t0,t1))}</b>${tr('scheduled today')}</span><span><b>${best?fmt(best.d,{weekday:'long'}):tr('None')}</b>${tr('busiest day left this week')}</span><span><b>${left.length}</b>${tr('events left this month')}</span>`;
+
+  const count={},skip=new Set('with from and the for day your event con de del la el los las para una por dia que'.split(' '));
+  all.filter(e=>e.e>t0).forEach(e=>new Set(e.title.toLowerCase().match(/\p{L}{3,}/gu)).forEach(w=>skip.has(w)||(count[w]=(count[w]||0)+1)));
+  $('#words').innerHTML=Object.keys(count).sort((a,b)=>count[b]-count[a]).slice(0,6).map(w=>`<button data-w="${esc(w)}" title="${esc(tr('Highlight events containing {0}',w))}" class="${w===word?'on':''}">${esc(w)}</button>`).join('');
+  const h=now.getHours(),night=h<7||h>=20;
+  $('#hello').textContent=tr(h>=22||h<5?'Good night 🌌':h<12?'Good morning ☀️':h<20?'Good afternoon 🌼':'Good evening 🌙');
+  $('#hero').classList.toggle('night',night);$('#orb').setAttribute('fill',night?'#f4f1ff':'#ffd23f');
+  nextUp();chatSync();if($('#free').open)drawFree();
+  if($('#year').open)drawYear();
+}
+function inspect(e){
+  $('#detail').innerHTML=`<button title="${tr('Close this window')}" onclick="detail.close()">${tr('Close')}</button><h2>${esc(e.title)}</h2>
+  <div><span class="dot" style="--c:${esc(e.cal.color)}"></span>${esc(e.cal.name)}</div>
+  <div>${short(e.s)}${e.allDay?(day(e.e,-1)>e.s?' '+tr('to')+' '+short(day(e.e,-1)):', '+tr('all day')):', '+time(e.s)+' '+tr('to')+' '+(+day(e.s)!==+day(e.e)?short(e.e)+' ':'')+time(e.e)+' ('+dur(e.e-e.s)+')'}</div>
+  ${e.loc?`<div>📍 ${esc(e.loc)}</div>`:''}${e.video?`<div><a href="${esc(e.video)}" target="_blank" rel="noopener">${tr('Join video call')}</a></div>`:''}
+  ${e.att.length?`<div><b>${tr('Attendees')}</b><br>${e.att.map(esc).join('<br>')}</div>`:''}${e.app?`<div>✦ ${tr('Created with Zenit')}</div>`:''}<p>${esc(e.desc||tr('No description.'))}</p>
+  ${e.link?`<a href="${esc(e.link)}" target="_blank" rel="noopener">${tr('Open in Google Calendar')}</a>`:`<small>${tr('This event is saved in this browser only.')}</small>`}`;
+  $('#detail').showModal();
+}
+const status=()=>$('#connect').textContent=tr(token?'Disconnect':'Connect Google Calendar');
+function setPocket(v){pocket=v;if(v)loadLocal();data=v?local:real;store.set('mode',v?'pocket':'');word='';$('#kw').value='';$('#pocket').classList.toggle('on',v);say(v?tr('Pocket Mode: everything you add is saved in this browser.'):savedNote());render()}
+function connect(){
+  if(token){google.accounts.oauth2.revoke(token);token=null;canWrite=false;lastMade=null;$('#undo').hidden=true;clearReal();return status()}
+  if(!window.google?.accounts)return say(tr('Google sign-in has not loaded. Check your connection or content blocker, then try again.'));
+  google.accounts.oauth2.initTokenClient({client_id:store.get('cid')||CLIENT_ID,scope:SCOPE,
+    callback:r=>{
+      if(r.error||!google.accounts.oauth2.hasGrantedAllScopes(r,SCOPE))return say(tr('Calendar access was not granted. Connect again and allow it.'));
+      token=r.access_token;canWrite=google.accounts.oauth2.hasGrantedAllScopes(r,WRITE_SCOPE);status();setPocket(false);load();
+    },
+    error_callback:e=>say(e.type==='popup_failed_to_open'?tr('Allow pop-ups for this site, then connect again.'):tr('Sign-in was not completed.'))
+  }).requestAccessToken();
+}
+$('#connect').onclick=connect;
+$('#refresh').onclick=()=>pocket?setPocket(true):token?load():say(tr('Connect first to refresh.'));
+$('#pocket').onclick=()=>setPocket(!pocket);
+const theme=()=>{};document.documentElement.classList.remove('dark');
+$('#forget').onclick=()=>{if(token){google.accounts.oauth2.revoke(token);token=null;status()}clearReal();$('#iodlg').close();say(tr('Saved calendar deleted from this browser.'))};
+$('#wipe').onclick=()=>{
+  if(!confirm(tr('Delete every event saved in Pocket Mode from this browser?')))return;
+  try{localStorage.removeItem(POCKET)}catch{}
+  local={cals:defCals(),events:[]};if(pocket)data=local;lastMade=null;$('#undo').hidden=true;
+  $('#iodlg').close();say(tr('Pocket Mode events erased from this browser.'));render();
+};
+$('#q').oninput=render;
+$('#kw').oninput=e=>{word=e.target.value.trim().toLowerCase();render()};
+document.addEventListener('click',ev=>{
+  if(ev.target.tagName==='DIALOG'&&ev.offsetX<0)return ev.target.close();
+  const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.help)$('#helpdlg').showModal();
+  if(d.hb==='ideas')$('#sugbtn').click();
+  if(d.hb==='share')openShare();
+  if(d.hb==='add'||d.hb==='addtmr'){ideasFlow=false;openAdd();if(d.hb==='addtmr'&&$('#add').open){const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1+off[1],9);$('#adate').value=ymd(t);$('#astart').value='09:00';$('#aend').value='10:00'}}
+  if(d.i)inspect(shown[d.i]);
+  if(d.nav){const i=+d.nav,v=+d.n;off[i]=v?off[i]+v:0;render();const c=document.querySelectorAll('section')[i];c.scrollTop=0;if(!off[i]&&i>1){pend[i]=true;anchorCol(i)}}
+  if(d.c){const id=data.cals[d.c].id;hidden.has(id)?hidden.delete(id):hidden.add(id);store.set('hidden',JSON.stringify([...hidden]));render()}
+  if(d.w){word=word===d.w?'':d.w;$('#kw').value=word;render()}
+  if(d.t)document.querySelectorAll('section').forEach((s,i)=>{s.classList.toggle('show',i==d.t);$('#tabs').children[i].classList.toggle('on',i==d.t)});
+  if(pend[d.t])anchorCol(+d.t);
+});
+// Keep the "Now" marker current without losing column scroll positions; refetch after midnight.
+let today=new Date().toDateString();
+setInterval(()=>{
+  if(today!==new Date().toDateString()){today=new Date().toDateString();pocket?setPocket(true):load()}
+  if(drag&&drag.on)return;
+  const y=[...document.querySelectorAll('section')].map(s=>s.scrollTop);render();
+  document.querySelectorAll('section').forEach((s,i)=>s.scrollTop=y[i]);
+},60000);
+/* Year view: each year is fetched only when opened, then cached in memory. */
+var yc={},yr=new Date().getFullYear(),pick=null,yerr='';
+function yearEvents(){
+  if(pocket)return data.events;
+  if(yc[yr]||!token)return yc[yr]||[];
+  const cache=yc,y=yr,cals=real.cals;cache[y]=[];yerr=tr('Loading {0}…',y);
+  Promise.allSettled(cals.map(c=>api('calendars/'+encodeURIComponent(c.id)+'/events',{timeMin:new Date(y,0,1).toISOString(),timeMax:new Date(y+1,0,1).toISOString(),singleEvents:true,orderBy:'startTime',maxResults:2500}))).then(res=>{
+    if(cache!==yc)return;
+    cache[y]=res.flatMap((r,i)=>r.status==='fulfilled'?r.value.filter(v=>v.status!=='cancelled'&&!v.attendees?.some(a=>a.self&&a.responseStatus==='declined')).map(v=>parse(v,cals[i])):[]);
+    yerr=res.some(r=>r.status==='rejected')?tr('Some calendars could not load. Press Refresh.'):'';
+    if($('#year').open)render();
+  });
+  return[];
+}
+function drawYear(){
+  const q=$('#q').value.trim().toLowerCase(),map={},a=new Date(yr,0,1),b=new Date(yr+1,0,1);
+  for(const e of yearEvents().filter(e=>!hidden.has(e.cal.id)&&(!q||[e.title,e.loc,e.desc,...e.att].join(' ').toLowerCase().includes(q))).sort((x,y)=>x.s-y.s))
+    for(let d=day(e.s<a?a:e.s);d<b&&on(e,d,day(d,1));d=day(d,1))(map[+d]||=[]).push(e);
+  const icons=['❄️','💝','🌱','🌷','🌸','☀️','🏖️','🍉','🍎','🎃','🍂','🎄'];
+  const months=icons.map((icon,m)=>{
+    const first=new Date(yr,m,1);let cells='<span></span>'.repeat((first.getDay()+6)%7);
+    for(let d=first;d.getMonth()===m;d=day(d,1)){
+      const l=map[+d]||[],col=[...new Set(l.map(e=>esc(e.cal.color)))].slice(0,3);
+      const bg=col.length>1?`linear-gradient(135deg,${col.join()})`:col[0];
+      const dim=word&&!l.some(e=>(e.title+' '+e.loc+' '+e.desc).toLowerCase().includes(word));
+      cells+=`<button data-day="${+d}" title="${short(d)}: ${nev(l.length)}" class="${l.length?'has':''} ${dim?'dim':''} ${+d===+day(new Date)?'today':''}" style="${bg?'background:'+bg:''}" aria-label="${short(d)}, ${nev(l.length)}">${d.getDate()}</button>`;
+    }
+    return`<div class="month" style="--h:${(m*30+210)%360}"><b>${icon} ${fmt(first,{month:'long'})}</b><div class="days">${[...(LANG==='es'?'LMXJVSD':'MTWTFSS')].map(x=>`<small>${x}</small>`).join('')}${cells}</div></div>`;
+  }).join('');
+  const list=pick?(map[pick]||[]):[];
+  const top=$('#year').scrollTop;
+  $('#year').innerHTML=`<div class="row"><button data-y="-1" title="${tr('Previous year')}" aria-label="${tr('Previous year')}">‹</button><h2>${yr}</h2><button data-y="1" title="${tr('Next year')}" aria-label="${tr('Next year')}">›</button><button title="${tr('Close this window')}" onclick="this.closest('dialog').close()">${tr('Close')}</button><span>${pocket?'':esc(token?yerr:!savedAt?tr('Connect or try Pocket Mode.'):yc[yr]?savedNote():tr('Connect to see {0}.',yr))}</span></div>
+  <div>${pick?`<b>${short(new Date(pick))}</b>${list.map(e=>row(e,range(e))).join('')||'<p>'+tr('Nothing scheduled.')+'</p>'}`:tr('Pick a day to see its events.')}</div><div id="months">${months}</div>`;
+  $('#year').scrollTop=top;
+}
+$('#yearbtn').onclick=()=>{$('#year').showModal();render()};
+$('#year').addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.y){yr+=+b.dataset.y;pick=null;yerr='';render()}
+  if(b.dataset.day){pick=+b.dataset.day;render();$('#year').scrollTop=0}
+});
+/* Next-up countdown */
+function nextUp(){
+  const now=new Date,list=data.events.filter(e=>!e.allDay&&e.e>now&&!hidden.has(e.cal.id)).sort((a,b)=>a.s-b.s),e=list[0];
+  if(!e)return $('#next').innerHTML='';
+  const wait=e.s-now,days=Math.round((day(e.s)-day(now))/864e5);
+  const text=wait<=0?tr('Now: {0} · {1} left',e.title,dur(e.e-now)):wait<864e5?tr('{0} in {1}',e.title,dur(wait)):tr(days>1?'{0} in {1} days':'{0} in {1} day',e.title,days);
+  // Every other event still to come today, tinted by its slot of the day (morning until 12, afternoon until 20, evening until midnight)
+  const dayEnd=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1),slot=x=>{const h=x.s.getHours();return h<12?'m':h<20?'a':'e'};
+  const more=list.slice(1).filter(x=>x.s<dayEnd);
+  $('#next').innerHTML=`<span>⏰ ${esc(text)}</span>`+(e.video?`<a href="${esc(e.video)}" target="_blank" rel="noopener">${tr('Join')}</a>`:'')
+    +more.map(x=>`<span class="more s${slot(x)}" title="${esc(x.title)}" style="border-left:5px solid ${esc(x.cal.color)}">${time(x.s)} · ${esc(x.title)}</span>`+(x.video?`<a href="${esc(x.video)}" target="_blank" rel="noopener">${tr('Join')}</a>`:'')).join('');
+}
+/* SHARE TODAY CARD: draws today's plan on a canvas (1080 wide) and shares it as an image. Nothing leaves the device
+   except what you choose to share; "Hide event titles" swaps every title for "Busy". */
+let shBlob=null;
+function todayCard(hide){
+  const now=new Date,t0=day(now),t1=day(now,1),hr=now.getHours(),night=hr<7||hr>=20;
+  const evs=data.events.filter(e=>!hidden.has(e.cal.id)&&on(e,t0,t1)).sort((a,b)=>(+b.allDay-+a.allDay)||a.s-b.s);
+  const MAX=7,list=evs.slice(0,MAX),more=evs.length-list.length;
+  const W=1080,P=72,top=440,CH=132,G=18;
+  const H=Math.max(1350,top+(list.length?list.length*(CH+G):220)+(more?80:0)+270);
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const F=(w,px)=>x.font=w+' '+px+"px system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+  const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
+  const fit=(t,w)=>{if(x.measureText(t).width<=w)return t;while(t.length>1&&x.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'};
+  // background, sun/moon, hills
+  const g=x.createLinearGradient(0,0,W,H);
+  if(night){g.addColorStop(0,'#171449');g.addColorStop(1,'#4b2a86')}else{g.addColorStop(0,'#7b5cff');g.addColorStop(.5,'#ff6f91');g.addColorStop(1,'#ffb347')}
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle=night?'#f4f1ff':'#ffd23f';x.beginPath();x.arc(W-150,170,78,0,7);x.fill();
+  const yb=H-210;
+  x.fillStyle='#34c3a6';x.beginPath();x.moveTo(0,yb+70);x.bezierCurveTo(W*.25,yb-30,W*.55,yb+130,W,yb+30);x.lineTo(W,H);x.lineTo(0,H);x.fill();
+  x.fillStyle='#168f86';x.beginPath();x.moveTo(0,yb+140);x.bezierCurveTo(W*.3,yb+80,W*.6,yb+180,W,yb+100);x.lineTo(W,H);x.lineTo(0,H);x.fill();
+  // brand
+  x.fillStyle='#fff';rr(P,70,64,64,16);x.fill();
+  x.fillStyle='#8b3ffc';x.lineWidth=6;x.strokeStyle='#8b3ffc';rr(P+14,P-2+8,36,34,9);x.stroke();
+  x.beginPath();x.moveTo(P+14,P+25);x.lineTo(P+50,P+25);x.stroke();
+  x.fillStyle='#ffd23f';x.beginPath();x.arc(P+44,P+46,8,0,7);x.fill();
+  x.fillStyle='#fff';x.textBaseline='alphabetic';F('700',46);x.fillText('Zenit',P+84,118);
+  // date
+  F('800',104);x.shadowColor='#0005';x.shadowBlur=14;x.fillText(fit(dayHd(t0),W-2*P),P,290);
+  F('600',44);x.fillText(fmt(now,{month:'long',year:'numeric'})+' · '+nev(evs.length),P,358);x.shadowBlur=0;
+  // events
+  let y=top;
+  if(!list.length){
+    x.fillStyle='#ffffffdd';rr(P,y,W-2*P,170,34);x.fill();
+    x.fillStyle='#2a1650';F('700',44);x.fillText(tr('Nothing scheduled today.')+' 🌿',P+44,y+100);
+  }
+  for(const e of list){
+    const h=e.s.getHours(),tint=e.allDay?'#ffffff':h<12?'#ffe08a':h<20?'#ffb58f':'#c9b8ff';
+    x.fillStyle=tint;rr(P,y,W-2*P,CH,30);x.fill();
+    x.save();rr(P,y,W-2*P,CH,30);x.clip();x.fillStyle=e.cal.color||'#8b3ffc';x.fillRect(P,y,16,CH);x.restore();
+    x.fillStyle='#2a1650b0';F('600',30);
+    x.fillText(e.allDay?tr('All day'):time(e.s)+' – '+time(e.e),P+46,y+50);
+    x.fillStyle='#2a1650';F('700',42);
+    x.fillText(fit(hide?tr('Busy'):e.title,W-2*P-92),P+46,y+102);
+    y+=CH+G;
+  }
+  if(more>0){x.fillStyle='#fff';F('700',38);x.fillText(tr('+{0} more',more),P,y+46)}
+  // footer
+  x.fillStyle='#fff';x.textAlign='center';F('700',36);x.fillText('Zenit · '+tr('Instant schedule clarity'),W/2,H-86);
+  F('500',28);x.globalAlpha=.9;x.fillText('easylandx.github.io/pol',W/2,H-44);x.globalAlpha=1;
+  return c;
+}
+function drawShare(){const c=todayCard(false);$('#shimg').src=c.toDataURL('image/png');$('#shmsg').textContent='';shBlob=null;c.toBlob(b=>shBlob=b,'image/png')}
+function openShare(){drawShare();$('#shcard').showModal()}
+function saveShare(){if(!shBlob)return;const a=document.createElement('a');a.href=URL.createObjectURL(shBlob);a.download='zenit-today.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4e3)}
+const canShareFile=!!(navigator.canShare&&(()=>{try{return navigator.canShare({files:[new File(['x'],'a.png',{type:'image/png'})]})}catch{return false}})());
+// WhatsApp: on phones (where the browser can share files) the image goes into the message through the share sheet (WhatsApp is one tap away), with the same invite text and link as the
+// WhatsApp button at the top. Browsers cannot attach an image to a WhatsApp link, so on a computer the image is copied and WhatsApp opens with the
+// text: press Ctrl+V (⌘V on Mac) in the chat to paste it.
+$('#shshare').onclick=async()=>{
+  if(!shBlob)return;const msg=$('#shmsg'),text=inviteText(),file=new File([shBlob],'zenit-today.png',{type:'image/png'});
+  const phone=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(phone&&canShareFile){
+    try{await navigator.share({files:[file],text})}catch(e){if(e&&e.name!=='AbortError')msg.textContent=tr('Could not share the image.')}
+    return;
+  }
+  try{
+    await navigator.clipboard.write([new ClipboardItem({'image/png':shBlob})]);
+    msg.textContent=phone?tr('Image copied. In WhatsApp, tap and hold the message box and choose Paste.'):tr('Image copied. In WhatsApp, press {0} to paste it in the chat.',/Mac|iPhone|iPad/i.test(navigator.platform||navigator.userAgent)?'⌘V':'Ctrl+V');
+  }catch{saveShare();msg.textContent=tr('Image saved. Attach it in WhatsApp.')}
+  waOpen(text);
+};
+/* Free time finder */
+const skipDays=new Set;
+let slotLines={};
+function drawFree(){
+  const now=new Date,from=$('#from').value,to=$('#to').value;slotLines={};
+  if(!data.cals.length)return $('#slots').innerHTML='<p>'+tr('Connect Google Calendar or try Pocket Mode first.')+'</p>';
+  let html='';
+  for(let i=0;i<7;i++){
+    const d=day(now,i),at=v=>{const x=new Date(d),[h,m]=v.split(':');x.setHours(h,m,0,0);return x};
+    let start=at(from||'09:00');const end=at(to||'19:00'),gaps=[];
+    if(start<now)start=new Date(Math.ceil(now/9e5)*9e5); // next quarter hour
+    const add=(a,b)=>{if(b-a>=18e5)gaps.push(time(a)+' – '+time(b))};
+    for(const e of data.events.filter(e=>!e.allDay&&!e.free&&!hidden.has(e.cal.id)&&e.e>start&&e.s<end).sort((a,b)=>a.s-b.s)){
+      add(start,e.s);if(e.e>start)start=e.e;
+    }
+    add(start,end);
+    if(!gaps.length)continue;
+    slotLines[+d]=short(d)+': '+gaps.join(', ');
+    html+=`<label class="slot"><input type="checkbox" value="${+d}" ${skipDays.has(+d)?'':'checked'}><span><b>${short(d)}</b><br>${gaps.join('<br>')}</span></label>`;
+  }
+  $('#slots').innerHTML=html||'<p>'+tr('No free gaps in these hours.')+'</p>';
+}
+const message=()=>{const l=Object.keys(slotLines).filter(k=>!skipDays.has(+k)).sort().map(k=>slotLines[k]);return l.length?tr('I’m free:')+'\n'+l.join('\n'):''};
+$('#from').onchange=$('#to').onchange=drawFree;
+$('#slots').onchange=e=>skipDays[e.target.checked?'delete':'add'](+e.target.value);
+function waOpen(text){ // opens the WhatsApp app straight away on phones: no timers, no intermediate page, recipient chosen inside WhatsApp
+  const q=encodeURIComponent(text),ua=navigator.userAgent,android=/Android/i.test(ua),
+    mobile=android||/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(!mobile)return void window.open('https://web.whatsapp.com/send?text='+q,'_blank','noopener');
+  // whatsapp:// opens the app itself on its own contact picker (no wa.me page in between), on both iPhone and Android
+  const href='whatsapp://send?text='+q;
+  const a=document.createElement('a'); // a real link tap counts as the user's own action, which the phone requires
+  a.href=href;a.rel='noopener';a.style.display='none';document.body.append(a);a.click();a.remove();
+}
+$('#wa').onclick=()=>{const m=message();m?waOpen(m):$('#copied').textContent=tr('Nothing selected.')};
+const inviteText=()=>tr('Hi! I use Zenit to see my whole schedule at a glance: instant schedule clarity for Google Calendar. Try it here: https://easylandx.github.io/pol/');
+$('#sharewa').onclick=()=>waOpen(inviteText());
+$('#copy').onclick=async()=>{const m=message();try{if(!m)throw 0;await navigator.clipboard.writeText(m);$('#copied').textContent=tr('Copied.')}catch{$('#copied').textContent=m?tr('Could not copy.'):tr('Nothing selected.')}};
+/* Early-access requests: posts the email to your Google Apps Script web app (see apps-script.gs). */
+const ACCESS_URL='https://script.google.com/macros/s/AKfycbx4xHAbySzakrjs484UaFRSQsWtZKRIT15TLPAnxfb9t59sZx4nxLyDZycr-hNUFfLIFg/exec'; // paste the Apps Script /exec URL here
+$('#askbtn').onclick=()=>{$('#askmsg').textContent='';$('#ask').showModal()};
+$('#askgo').onclick=async()=>{
+  const em=$('#askmail').value.trim(),m=$('#askmsg');
+  if($('#askhp').value)return;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return m.textContent=tr('Enter a valid email.');
+  if(!ACCESS_URL)return m.textContent=tr('Requests are not set up yet.');
+  if(Date.now()-(+store.get('askAt')||0)<3e4)return m.textContent=tr('Please wait a moment before sending again.');
+  try{
+    await fetch(ACCESS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({email:em,note:$('#asknote').value.trim().slice(0,200)})});
+    store.set('askAt',String(Date.now()));
+    m.textContent=tr('Request sent. Once you are added, press Connect Google Calendar.');$('#askmail').value=$('#asknote').value='';
+  }catch{m.textContent=tr('Could not send. Check your connection and try again.')}
+};
+/* Install as an app */
+let prompter=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompter=e});
+if(matchMedia('(display-mode:standalone)').matches||navigator.standalone)$('#install').hidden=true;
+$('#install').onclick=()=>{if(prompter){prompter.prompt();prompter=null}else $('#how').showModal()};
+/* ADD EVENT. Read-only stays the default: the extra calendar.events permission is requested only when you
+   first create an event (or use Quick add), in Google's own popup. In Pocket Mode nothing is sent to Google. */
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+const addCals=()=>pocket?data.cals:real.cals.filter(c=>c.role==='owner'||c.role==='writer');
+const aerr=t=>$('#aerr').textContent=t||'';
+function grantWrite(){return new Promise((ok,no)=>{
+  if(!window.google?.accounts)return no(Error(tr('Google sign-in has not loaded. Check your connection or content blocker, then try again.')));
+  google.accounts.oauth2.initTokenClient({client_id:store.get('cid')||CLIENT_ID,scope:SCOPE+' '+WRITE_SCOPE,
+    callback:r=>{
+      if(r.error||!google.accounts.oauth2.hasGrantedAllScopes(r,WRITE_SCOPE))return no(Error(tr('Permission to add events was not granted. Try again and allow it.')));
+      token=r.access_token;canWrite=true;status();ok();
+    },
+    error_callback:e=>no(Error(e.type==='popup_failed_to_open'?tr('Allow pop-ups for this site, then try again.'):tr('Permission was not completed.')))
+  }).requestAccessToken();
+})}
+const TAG={private:{zenit:'1'}};
+async function gwrite(path,method,body,params){
+  if(method==='POST'&&body&&!body.extendedProperties){
+    const k=catOf({title:body.summary,loc:body.location||''});
+    body={...(k&&{colorId:CATS[k].g}),...body,summary:marked(body.summary,body.location),extendedProperties:TAG};
+  }
+  if(!canWrite)await grantWrite();
+  const r=await fetch(API+path+(params?'?'+new URLSearchParams(params):''),{method,headers:{Authorization:'Bearer '+token,...(body&&{'Content-Type':'application/json'})},body:body?JSON.stringify(body):undefined});
+  const j=r.status===204?{}:await r.json().catch(()=>({}));
+  if(!r.ok){
+    if(r.status===401){token=null;canWrite=false;status();throw Error(tr('Session expired. Connect again.'))}
+    if(r.status===403&&/insufficient|scope/i.test(JSON.stringify(j))){canWrite=false;throw Error(tr('Zenit does not have permission to add events yet. Press the button again and allow it.'))}
+    throw Error(j.error?.message||tr('Google Calendar request failed.'));
+  }
+  return j;
+}
+function openAdd(text='',pre){
+  if(!pocket&&!token)return needConnect();
+  const cals=addCals();
+  if(!cals.length)return say(tr('No calendar you can add to was found. Press Refresh and try again.'));
+  const n=new Date(),s=new Date(n.getFullYear(),n.getMonth(),n.getDate(),n.getHours()+1),e=new Date(+s+36e5);
+  $('#acal').innerHTML=cals.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+  const prim=cals.find(c=>c.primary);if(prim)$('#acal').value=prim.id;
+  $('#atitle').value='';$('#aquick').value=text;
+  $('#adate').value=ymd(s);$('#astart').value=hm(s);$('#aend').value=e.getDate()===s.getDate()?hm(e):'23:59';
+  if(pre){$('#atitle').value=pre.title;$('#aquick').value='';$('#adate').value=ymd(pre.s);$('#astart').value=hm(pre.s);$('#aend').value=hm(pre.e)}
+  $('#aallday').checked=false;$('#atimes').hidden=false;$('#aloc').value=$('#anotes').value='';$('#ameet').checked=false;
+  $('#aquickrow').hidden=false;$('#ameetrow').hidden=pocket;
+  $('#anote').textContent=pocket?tr('Pocket Mode: this event is saved in this browser and never sent to Google.'):canWrite?tr('The event will be added to your Google Calendar.'):tr('First time: Google will ask you to allow adding events. Zenit only changes events when you add, move or delete them here, and Undo reverses it.');
+  aerr('');$('#aform').hidden=false;$('#adone').hidden=true;$('#add').showModal();
+  (text?$('#aquick'):$('#atitle')).focus();
+}
+function eventBody(){
+  const title=$('#atitle').value.trim(),d=$('#adate').value;
+  if(!title)throw Error(tr('Give the event a title.'));
+  if(!d)throw Error(tr('Choose a date.'));
+  const b={summary:title},loc=$('#aloc').value.trim(),desc=$('#anotes').value.trim(),[y,m,dd]=d.split('-').map(Number);
+  if(loc)b.location=loc;if(desc)b.description=desc;
+  if($('#aallday').checked){b.start={date:d};b.end={date:ymd(new Date(y,m-1,dd+1))}}
+  else{
+    const [sh,sm]=$('#astart').value.split(':').map(Number),[eh,em]=$('#aend').value.split(':').map(Number);
+    if([sh,sm,eh,em].some(isNaN))throw Error(tr('Choose a start and end time.'));
+    const a=new Date(y,m-1,dd,sh,sm),z=new Date(y,m-1,dd,eh,em),tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if(z<=a)throw Error(tr('The end must be after the start.'));
+    b.start={dateTime:a.toISOString(),timeZone:tz};b.end={dateTime:z.toISOString(),timeZone:tz};
+  }
+  return b;
+}
+function putEvent(ev){ // show a new event everywhere without reloading
+  if(pocket){if(!ev.made)ev.made=new Date().toISOString();if(!local.events.includes(ev))local.events.push(ev);saveLocal();return}
+  const y=ev.s.getFullYear();
+  for(const arr of new Set([real.events,yc[y],cy.y===y?cy.events:null]))if(arr&&!arr.includes(ev))arr.push(ev);
+  saveCal();
+}
+function dropEvent(id){
+  const gone=x=>x.gid===id;
+  for(const arr of new Set([real.events,data.events,local.events,...Object.values(yc),cy.events]))if(arr)for(let i=arr.length-1;i>=0;i--)if(gone(arr[i]))arr.splice(i,1);
+}
+function done(ev,wasPocket){
+  if(wasPocket)ev.app=true;putEvent(ev);lastMade={id:ev.gid,cal:ev.cal.id,pocket:wasPocket};
+  $('#undo').hidden=false;render();
+  if(ideasFlow){ // came from the ideas panel: go back to it, with proof the event was added
+    ideasFlow=false;sugAdded={ev,m:lastMade};$('#add').close();showIdeas();return;
+  }
+  $('#adone').innerHTML=`<h2>${tr('Added ✓')}</h2><div><span class="dot" style="--c:${esc(ev.cal.color)}"></span><b>${esc(ev.title)}</b></div>
+   <div>${short(ev.s)}${ev.allDay?', '+tr('all day'):', '+time(ev.s)+' '+tr('to')+' '+time(ev.e)}</div>
+   ${ev.link?`<a href="${esc(ev.link)}" target="_blank" rel="noopener">${tr('Open in Google Calendar')}</a>`:`<small>${tr('Saved in this browser (Pocket Mode).')}</small>`}
+   <div class="row"><button id="aundo" type="button" title="${tr('Remove this event again')}">${tr('Undo')}</button><button id="aanother" type="button" title="${tr('Add another event')}">${tr('Add another')}</button><button id="aideas2" type="button" title="${tr('Get more event ideas')}">✨ Ideas</button><button class="on" type="button" onclick="add.close()">${tr('Close')}</button></div>`;
+  $('#aform').hidden=true;$('#adone').hidden=false;
+}
+async function createEvent(){
+  aerr('');const btn=$('#acreate');
+  let b;try{b=eventBody()}catch(e){return aerr(e.message)}
+  const calId=$('#acal').value,cal=addCals().find(c=>c.id===calId);if(!cal)return aerr(tr('Choose a calendar.'));
+  if(pocket){
+    const s=b.start.date?new Date(b.start.date+'T00:00'):new Date(b.start.dateTime),e=b.end.date?new Date(b.end.date+'T00:00'):new Date(b.end.dateTime);
+    return done({cal,allDay:!!b.start.date,s,e,title:b.summary,loc:b.location||'',desc:b.description||'',att:[],video:'',link:'',free:false,gid:uid()},true);
+  }
+  if($('#ameet').checked)b.conferenceData={createRequest:{requestId:crypto.randomUUID(),conferenceSolutionKey:{type:'hangoutsMeet'}}};
+  btn.disabled=true;
+  try{
+    const j=await gwrite('calendars/'+encodeURIComponent(cal.id)+'/events','POST',b,{conferenceDataVersion:1});
+    const ev=parse(j,cal);ev.gid=j.id;done(ev,false);
+  }catch(e){aerr(e.message)}finally{btn.disabled=false}
+}
+async function quickAdd(){
+  aerr('');const t=$('#aquick').value.trim();
+  if(!t)return aerr(tr('Type something like “Lunch with Ana Tuesday 2pm”.'));
+  const cal=addCals().find(c=>c.id===$('#acal').value);if(!cal)return aerr(tr('Choose a calendar.'));
+  if(pocket){ // Pocket Mode reads the sentence here, with the same rules as the chat
+    let p=null;try{p=parseAdd(t)}catch{}
+    if(!p||p.missing)return aerr(tr('Could not read a title and a day from that. Try “Lunch with Ana Tuesday 2pm”, or fill in the details below.'));
+    return done({cal,allDay:p.allDay,s:p.s,e:p.e,title:p.title,loc:'',desc:'',att:[],video:'',link:'',free:false,gid:uid()},true);
+  }
+  const btn=$('#aquickgo');btn.disabled=true;
+  try{
+    const j=await gwrite('calendars/'+encodeURIComponent(cal.id)+'/events/quickAdd','POST',null,{text:t});
+    const ev=parse(j,cal);ev.gid=j.id;
+    try{const k=catOf(ev);await gwrite(evPath(ev),'PATCH',{summary:marked(ev.title,ev.loc),extendedProperties:TAG,...(k&&{colorId:CATS[k].g})});ev.app=true;if(k)ev.gc=CATS[k].g}catch{} // quickAdd cannot tag while creating
+    done(ev,false);
+  }catch(e){aerr(e.message)}finally{btn.disabled=false}
+}
+async function undoAdd(m=lastMade){
+  if(!m)return false;
+  try{
+    if(!m.pocket)await gwrite('calendars/'+encodeURIComponent(m.cal)+'/events/'+encodeURIComponent(m.id),'DELETE');
+    dropEvent(m.id);if(lastMade===m){lastMade=null;$('#undo').hidden=true}m.pocket?saveLocal():saveCal();render();say(tr('Event removed.'));
+    if($('#add').open)$('#add').close();
+    return true;
+  }catch(e){say(e.message);if($('#add').open)$('#adone').insertAdjacentHTML('beforeend','<p>'+esc(e.message)+'</p>')}
+}
+
+/* ---- Move events by dragging, delete them easily ----
+   Drag (mouse) or press-and-hold then drag (touch) an event. Drop it on a day (Today, Tomorrow,
+   a day in This Week) or on any day in the strip that appears at the bottom, or on the bin to delete.
+   Time and length stay the same. Every move/delete shows an Undo. Needs the same Google permission as adding. */
+function dkey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function editable(e){return !!e.gid&&(pocket?true:!!token&&(e.cal.role==='owner'||e.cal.role==='writer'))}
+const copies=g=>{const o=new Set;for(const a of new Set([real.events,data.events,local.events,...Object.values(yc),cy.events]))if(a)for(const x of a)if(x.gid===g)o.add(x);return o};
+let toastT;
+function toast(msg,undo){
+  const t=$('#toast');t.textContent='';const m=document.createElement('span');m.textContent=msg;t.append(m);
+  if(undo){const b=document.createElement('button');b.textContent=tr('Undo');b.onclick=()=>{t.hidden=true;undo()};t.append(b)}
+  t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,9000);
+}
+const evPath=e=>'calendars/'+encodeURIComponent(e.cal.id)+'/events/'+encodeURIComponent(e.gid);
+async function setTimes(e,s,en,msg){
+  const old={s:e.s,e:e.e},put=(a,b)=>{for(const x of copies(e.gid)){x.s=a;x.e=b}persist();render()};
+  put(s,en);
+  try{
+    if(!pocket){
+      const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
+      await gwrite(evPath(e),'PATCH',e.allDay?{start:{date:dkey(s)},end:{date:dkey(en)}}:{start:{dateTime:s.toISOString(),timeZone:tz},end:{dateTime:en.toISOString(),timeZone:tz}});
+    }
+    toast(msg,msg===tr('Move undone.')?null:()=>setTimes(e,old.s,old.e,tr('Move undone.')));
+  }catch(err){put(old.s,old.e);say(err.message)}
+}
+function moveTo(e,key){
+  const [y,m,d]=key.split('-').map(Number),to=new Date(y,m-1,d),delta=Math.round((+to-+day(e.s))/864e5);
+  if(!delta)return;
+  const sh=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()+delta,x.getHours(),x.getMinutes());
+  return setTimes(e,sh(e.s),sh(e.e),tr('Moved to {0}.',short(to)));
+}
+function reinsert(ev){putEvent(ev);render()}
+async function removeEvent(e){
+  const snap={...e};
+  dropEvent(e.gid);if(lastMade&&lastMade.id===e.gid){lastMade=null;$('#undo').hidden=true}
+  persist();render();
+  try{if(!pocket)await gwrite(evPath(e),'DELETE')}catch(err){reinsert(snap);return say(err.message)}
+  toast(tr('Event deleted.'),()=>restoreEvent(snap));
+}
+async function restoreEvent(snap,quiet){
+  const ev={...snap};
+  try{
+    if(!pocket){
+      try{await gwrite(evPath(snap),'PATCH',{status:'confirmed'})} // un-cancel the same event
+      catch{ // fall back to a fresh copy
+        const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
+        const j=await gwrite('calendars/'+encodeURIComponent(snap.cal.id)+'/events','POST',{summary:snap.title,
+          ...(snap.loc&&{location:snap.loc}),...(snap.desc&&{description:snap.desc}),...(snap.free&&{transparency:'transparent'}),...(snap.gc&&{colorId:snap.gc}),...(!snap.app&&{extendedProperties:{}}),
+          ...(snap.allDay?{start:{date:dkey(snap.s)},end:{date:dkey(snap.e)}}:{start:{dateTime:snap.s.toISOString(),timeZone:tz},end:{dateTime:snap.e.toISOString(),timeZone:tz}})});
+        ev.gid=j.id;ev.link=url(j.htmlLink);
+      }
+    }
+    reinsert(ev);persist();if(!quiet)toast(tr('Event restored.'));return true;
+  }catch(err){say(err.message)}
+}
+// the event window gets a keyboard/phone-friendly way to do the same
+const inspect0=inspect;
+inspect=function(e){
+  inspect0(e);if(!editable(e))return;
+  const box=document.createElement('div');box.className='row';
+  box.innerHTML=`<input type="date" id="mvdate" value="${dkey(e.s)}" aria-label="${esc(tr('Move to day'))}" style="width:auto;flex:1"><button id="mvgo" class="on">${tr('Move')}</button><button id="delgo" style="color:#c62828;border-color:#c62828">${tr('Delete')}</button>`;
+  $('#detail').append(box);
+  $('#mvgo').onclick=()=>{const v=$('#mvdate').value;$('#detail').close();if(v)moveTo(e,v)};
+  $('#delgo').onclick=()=>{$('#detail').close();removeEvent(e)};
+};
+var drag=null,sup=false;
+function place(d){
+  d.g.style.transform=`translate(${d.px+14}px,${d.py+14}px)`;
+  const t=document.elementFromPoint(d.px,d.py);const z=t&&t.closest('[data-day],[data-del]');
+  if(z!==d.t){if(d.t)d.t.classList.remove('over');d.t=z;if(z)z.classList.add('over')}
+}
+function tick(){
+  const d=drag;if(!d||!d.on)return;
+  const r=d.days.getBoundingClientRect();
+  if(d.py>=r.top&&d.py<=r.bottom){const k=d.px<r.left+60?-12:d.px>r.right-60?12:0;if(k){d.days.scrollLeft+=k;place(d)}}
+  d.raf=requestAnimationFrame(tick);
+}
+function startDrag(){
+  const d=drag;if(!d||d.on)return;d.on=true;clearTimeout(d.timer);const e=d.e;
+  d.g=document.createElement('div');d.g.className='ghost';d.g.style.setProperty('--c',colorOf(e));
+  d.g.innerHTML=`<b>${esc(e.title)}</b><small>${esc(e.allDay?tr('All day'):time(e.s)+' – '+time(e.e))}</small>`;
+  document.body.append(d.g);d.b.classList.add('lift');document.body.classList.add('dragging');
+  const t0=day(new Date);let h=`<div class="bin" data-del="1">🗑 ${esc(tr('Drop here to delete'))}</div><div id="days">`,mo=-1;
+  for(let i=0;i<120;i++){
+    const x=day(t0,i);
+    if(x.getMonth()!==mo){mo=x.getMonth();h+=`<span class="mo">${esc(fmt(x,{month:'short'}))}</span>`}
+    h+=`<span class="dd${i?'':' today'}" data-day="${dkey(x)}"><i>${esc(fmt(x,{weekday:'narrow'}))}</i>${x.getDate()}</span>`;
+  }
+  const dock=$('#dock');dock.innerHTML=h+'</div>';dock.hidden=false;d.days=$('#days');
+  if(navigator.vibrate)try{navigator.vibrate(15)}catch{}
+  place(d);d.raf=requestAnimationFrame(tick);
+}
+function endDrag(){
+  const d=drag;drag=null;if(!d)return;
+  clearTimeout(d.timer);cancelAnimationFrame(d.raf);
+  if(d.g)d.g.remove();if(d.t)d.t.classList.remove('over');d.b.classList.remove('lift');
+  document.body.classList.remove('dragging');$('#dock').hidden=true;
+  if(d.on){sup=true;setTimeout(()=>sup=false,80)}
+  return d;
+}
+document.addEventListener('pointerdown',ev=>{
+  if(ev.button>0||drag)return;const b=ev.target.closest('.ev.mv[data-i]');if(!b)return;
+  const e=shown[b.dataset.i];if(!e||!editable(e))return;
+  drag={e,b,on:false,touch:ev.pointerType!=='mouse',x:ev.clientX,y:ev.clientY,px:ev.clientX,py:ev.clientY};
+  if(drag.touch)drag.timer=setTimeout(startDrag,380); // press-and-hold so scrolling still works
+});
+document.addEventListener('pointermove',ev=>{
+  const d=drag;if(!d)return;d.px=ev.clientX;d.py=ev.clientY;
+  if(!d.on){
+    if(Math.hypot(d.px-d.x,d.py-d.y)<(d.touch?10:5))return;
+    if(d.touch){endDrag();return} // finger moved first: it is a scroll
+    startDrag();
+  }
+  place(d);
+});
+document.addEventListener('pointerup',()=>{
+  const d=endDrag();if(!d||!d.on||!d.t)return;
+  if(d.t.dataset.del)removeEvent(d.e);else moveTo(d.e,d.t.dataset.day);
+});
+document.addEventListener('pointercancel',()=>{endDrag()});
+document.addEventListener('touchmove',ev=>{if(drag&&drag.on)ev.preventDefault()},{passive:false});
+document.addEventListener('contextmenu',ev=>{if(drag)ev.preventDefault()});
+document.addEventListener('click',ev=>{if(sup){ev.stopPropagation();ev.preventDefault()}},true);
+Object.assign(ES,{"Added to your calendar":"Añadido a tu calendario","Removed":"Eliminado","Move":"Mover","Delete":"Eliminar","Drop here to delete":"Suelta aquí para eliminar","Move to day":"Mover al día","Moved to {0}.":"Movido a {0}.","Move undone.":"Movimiento deshecho.","Event deleted.":"Evento eliminado.","Event restored.":"Evento restaurado."});
+
+$('#add').addEventListener('close',()=>{if(ideasFlow){ideasFlow=false;showIdeas()}});
+$('#addbtn').onclick=()=>{ideasFlow=false;openAdd()};
+$('#acreate').onclick=createEvent;
+$('#aquickgo').onclick=quickAdd;
+$('#aquick').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();quickAdd()}};
+$('#aallday').onchange=e=>$('#atimes').hidden=e.target.checked;
+$('#astart').onchange=()=>{const[a,b]=$('#astart').value.split(':').map(Number);if(isNaN(a))return;const t=a*60+b+60;$('#aend').value=t>=1440?'23:59':pad(Math.floor(t/60))+':'+pad(t%60)};
+$('#undo').onclick=()=>undoAdd();
+$('#add').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='aundo')undoAdd();if(b.id==='aanother')openAdd();if(b.id==='aideas'||b.id==='aideas2'){ideasFlow=false;$('#add').close();$('#sugbtn').click()}});
+/* IDEAS: suggests events by category. It reads which categories your next 7 days already have (matched by words in event
+   titles) and fits ideas for the missing ones into your free gaps. All local rules: nothing is sent anywhere. */
+const CATS={
+  health:{c:'#0b8043',g:'10',n:'Health & fitness',i:'🏃',k:/\b(run|gym|yoga|workout|swim|walk|fitness|pilates|doctor|dentist|physio|cycl|hike|training|corre|gimnasio|nadar|nataci|caminata|m[eé]dico|dentista|fisio|bici|senderismo|entrena)/i,w:[[7,9],[17.5,20]],ideas:[['Easy run',45],['Yoga session',60],['Walk in the park',40],['Gym workout',60],['Swim',45],['Stretch break',20],['Bike ride',60],['Morning stretching',15],['Jog by the river',40],['Strength training',45],['Dance session',45],['Pilates class',50],['Evening walk',30],['Foam rolling',20]]},
+  social:{c:'#e67c73',g:'4',n:'Friends & social',i:'🥂',k:/\b(dinner|lunch|coffee|drinks|party|birthday|friends|brunch|date|cena|comida|caf[eé]|copas|fiesta|cumplea\w*|amigos?|almuerzo)\b/i,w:[[19,21.5],[12.5,14]],ideas:[['Coffee with a friend',60],['Meal with friends',120],['Call an old friend',30],['Board-game night',150],['Catch-up over a meal',75],['Visit a friend',90],['Go out for a drink',90],['Video call with a friend',30],['Picnic with friends',120],['Game night',120],['Surprise someone with a visit',60],['Join a club meetup',90],['Walk and talk with a friend',60],['Host a dinner',150]]},
+  learn:{c:'#3f51b5',g:'9',n:'Learning',i:'📚',k:/\b(class|course|study|lesson|read|learn|practice|workshop|lecture|language|clase|curso|estudi|lecci|leer|lectura|aprend|taller|idioma)/i,w:[[8,10],[20,22]],ideas:[['Read 30 pages',30],['Language practice',30],['Online course lesson',45],['Try a new recipe',60],['Watch a documentary',60],['Listen to a podcast',30],['Practice an instrument',40],['Watch a TED talk',20],['Learn 10 new words',20],['Take an online class',60],['Read an article in depth',30],['Practice a skill',45],['Take notes on a book',30],['Study a new topic',45]]},
+  family:{c:'#f4511e',g:'6',n:'Family & home',i:'🏡',k:/\b(family|mom|dad|kids?|school|parents|grand\w*|home|familia|mam[aá]|pap[aá]|hijos?|colegio|padres|abuel\w*|casa)\b/i,w:[[10,12],[17,19]],ideas:[['Family meal',90],['Call the family',30],['Family walk',60],['Family movie time',120],['Plan the weekend together',30],['Cook together',90],['Board games with the family',90],['Family game night',90],['Bake together',90],['Call grandparents',30],['Family bike ride',90],['Look at old photos',45],['Help with homework',45],['Family dinner out',120]]},
+  fun:{c:'#7986cb',g:'1',n:'Fun & hobbies',i:'🎨',k:/\b(hobby|music|guitar|paint\w*|game|movie|concert|museum|gig|photo\w*|cinema|theat(re|er)|m[uú]sica|guitarra|pintar|juego|pel[ií]cula|concierto|museo|foto\w*|cine|teatro)\b/i,w:[[17,20],[10,13]],ideas:[['Visit a museum',120],['Photo walk',90],['Play music',45],['Cinema',150],['Draw or paint',60],['Write in a journal',30],['Go to a concert',150],['Try a new café',60],['Karaoke night',120],['Visit an exhibition',90],['Watch a favorite film',120],['Do a puzzle',60],['Play video games',60],['Go stargazing',60]]},
+  focus:{c:'#039be5',g:'7',n:'Work & focus',i:'🎯',k:/\b(focus|deep work|plan\w*|review|project|deadline|budget|report|standup|meeting|client|call|reuni[oó]n|proyecto|informe|presupuesto|llamada|cliente|revisi[oó]n|planific\w*)\b/i,w:[[9,11],[14,16]],ideas:[['Deep work block',90],['Weekly review',30],['Plan next week',30],['Inbox zero',30],['Tidy your desk',20],['Learn something new for work',45],['Prepare tomorrow’s priorities',20],['Clear your to-do list',45],['Write a status update',20],['Brainstorm ideas',45],['Review goals',30],['Organize files',30],['Prepare a presentation',60],['Focus sprint',50]]},
+  care:{c:'#8e24aa',g:'3',n:'Self-care',i:'🧘',k:/\b(meditat\w*|massage|spa|nap|relax\w*|rest|break|meditar|masaje|siesta|descans\w*|relaj\w*)\b/i,w:[[7,8.5],[20,22]],ideas:[['Meditation',15],['Quiet reading time',30],['Quiet cup of tea',20],['Screen-free hour',60],['Massage',60],['Take a bath',45],['Gentle stretching',20],['Breathing exercises',10],['Walk without phone',30],['Listen to calm music',20],['Skincare routine',20],['Early night',60],['Gratitude journaling',15],['Sit in the sun',20]]},
+  chores:{c:'#616161',g:'8',n:'Errands & chores',i:'🛒',k:/\b(shop\w*|grocer\w*|clean\w*|laundry|errands?|bank|pharmacy|repair|meal prep|compra\w*|limpi\w*|colada|recados?|banco|farmacia|reparar)\b/i,w:[[10,12],[17,19]],ideas:[['Grocery run',45],['Meal prep',90],['Tidy up',30],['Laundry',40],['Pay bills',20],['Declutter a drawer',30],['Water the plants',15],['Clean the kitchen',40],['Change the bedsheets',20],['Organize the closet',60],['Take out the recycling',15],['Fix something at home',45],['Plan the week’s meals',30],['Return a package',30]]}
+};
+const catOf=e=>Object.keys(CATS).find(k=>CATS[k].k.test(e.title+' '+e.loc));
+var ideasFlow=false,ideasCat=null,sugAdded=null;
+let sugSel=null,sugSeed=0,sugs=[];
+function showIdeas(){drawSug();if(!$('#sug').open)$('#sug').showModal()}
+function findSlot(d,[a,b],mins,busy){
+  const at=h=>{const x=new Date(d);x.setHours(Math.floor(h),Math.round(h%1*60),0,0);return x};
+  const now=new Date,lim=+at(b),need=mins*6e4;let cur=at(a);
+  if(cur<now)cur=new Date(Math.ceil(+now/9e5)*9e5);
+  for(const e of busy.filter(e=>e.e>cur&&e.s<lim).sort((x,y)=>x.s-y.s)){
+    if(e.s-cur>=need&&+cur+need<=lim)return cur;
+    if(e.e>cur)cur=new Date(Math.ceil(+e.e/9e5)*9e5);
+  }
+  return +cur+need<=lim?cur:null;
+}
+function drawSug(){
+  const now=new Date,t0=day(now),count={};
+  for(const e of data.events.filter(e=>!hidden.has(e.cal.id)&&on(e,t0,day(t0,7)))){const k=catOf(e);if(k)count[k]=(count[k]||0)+1}
+  if(!sugSel)sugSel=new Set(Object.keys(CATS).sort((a,b)=>(count[a]||0)-(count[b]||0)).slice(0,3));
+  sugs=[];const taken=[];
+  // 7 proposals for every selected category, spread over the week and fitted into free gaps
+  [...sugSel].forEach((k,n)=>{
+    const c=CATS[k];
+    for(let j=0;j<7;j++){
+      const [title0,mins]=c.ideas[(sugSeed*7+j)%c.ideas.length],title=tr(title0);let found=null;
+      for(let i=0;i<7&&!found;i++){
+        const d=day(now,(i+j+n)%7);
+        const busy=data.events.filter(e=>!e.allDay&&!e.free&&!hidden.has(e.cal.id)&&on(e,d,day(d,1))).concat(taken);
+        for(const w of c.w){const s=findSlot(d,w,mins,busy);if(s){found={k,title,s,e:new Date(+s+mins*6e4)};break}}
+      }
+      if(found){sugs.push(found);taken.push(found)}
+    }
+  });
+  const sa=sugAdded,sc=sa&&CATS[ideasCat];
+  $('#sugdone').innerHTML=sa?`<div class="sgc" style="--cc:${sc?sc.c:'#2b8a3e'}"><span><b>${sa.removed?'↩ '+esc(tr('Removed')):'✓ '+esc(tr('Added to your calendar'))}: ${esc(sa.ev.title)}</b><small>${short(sa.ev.s)}, ${time(sa.ev.s)} ${tr('to')} ${time(sa.ev.e)}</small></span>${sa.removed?'':`<button type="button" id="sugun" title="${esc(tr('Remove this event again'))}">${tr('Undo')}</button>`}</div>`:'';
+  $('#sugcats').innerHTML=Object.entries(CATS).map(([k,c])=>{const n=count[k]||0;
+    return`<button type="button" class="cat ${sugSel.has(k)?'on':''}" style="--cc:${c.c}" data-cat="${k}" aria-pressed="${sugSel.has(k)}" title="${esc(tr(sugSel.has(k)?'Remove {0} ideas':'Add {0} ideas',tr(c.n)))}"><span>${c.i} ${esc(tr(c.n))}</span><span class="bar"><i style="width:${Math.min(n,4)*25}%"></i></span><small>${n?tr('{0} this week',n):tr('nothing yet')}</small></button>`}).join('');
+  $('#sugout').innerHTML=sugs.length?[...sugSel].map(k=>{
+    const items=sugs.map((g,i)=>[g,i]).filter(([g])=>g.k===k);
+    return items.length?`<h3><span><span class="dot" style="--c:${CATS[k].c}"></span>${CATS[k].i} ${esc(tr(CATS[k].n))}</span><span>${items.length}</span></h3>`+items.map(([g,i])=>`<div class="sgc" style="--cc:${CATS[g.k].c}"><span><b>${CATS[g.k].i} ${esc(g.title)}</b><small>${short(g.s)}, ${time(g.s)} ${tr('to')} ${time(g.e)}</small></span><button type="button" data-sg="${i}" title="${tr('Review and add this event')}">${tr('Add')}</button></div>`).join(''):''}).join(''):'<p>'+tr('Pick a category above. If nothing shows, there is no free gap that fits this week.')+'</p>';
+}
+
+/* FILL MY WEEK: picks up to 2 random ideas per day for the next 7 days (different categories, inside free gaps),
+   adds them to the calendar one by one (the permission popup appears once) and offers Undo all. */
+let lastBatch=[];
+async function fillWeek(mode='week'){
+  if(!pocket&&!token)return needConnect();
+  const cal=addCals().find(c=>c.primary)||addCals()[0];
+  if(!cal)return say(tr('No calendar you can add to was found. Press Refresh and try again.'));
+  const now=new Date,pool=[],picks=[],taken=[],used=new Set;
+  const sel=sugSel&&sugSel.size?[...sugSel]:Object.keys(CATS); // only the categories ticked in the panel right now (all of them if none is)
+  for(const k of sel)CATS[k].ideas.forEach(([n,m])=>pool.push({k,n,m}));
+  const rnd=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  // week = next 7 days, nextweek = next Monday to Sunday (2 ideas a day); month = rest of this month, nextmonth = the whole next month (1 idea a day)
+  const per=mode.endsWith('month')?1:2,
+    from=mode==='nextweek'?day(monday(now),7):mode==='nextmonth'?new Date(now.getFullYear(),now.getMonth()+1,1):day(now),
+    len=mode.endsWith('month')?Math.round((new Date(from.getFullYear(),from.getMonth()+1,1)-from)/864e5):7,
+    MSG={week:['Added {0} ideas to your week ✓','Nothing fit in your free gaps this week.'],nextweek:['Added {0} ideas to next week ✓','Nothing fit in your free gaps next week.'],
+      month:['Added {0} ideas to your month ✓','Nothing fit in your free gaps this month.'],nextmonth:['Added {0} ideas to next month ✓','Nothing fit in your free gaps next month.']}[mode];
+  for(let i=0;i<len;i++){
+    if(used.size>=pool.length)used.clear(); // a long range can use every idea once; then allow repeats
+    const d=day(from,i),cats=new Set;let n=0;
+    const base=data.events.filter(e=>!e.allDay&&!e.free&&!hidden.has(e.cal.id)&&on(e,d,day(d,1)));
+    for(const it of rnd(pool)){
+      if(n>=per)break;
+      if(used.has(it.n)||(sel.length>1&&cats.has(it.k)))continue; // two per day, from different categories (the same one if only one is selected)
+      let s=null;for(const w of rnd(CATS[it.k].w)){s=findSlot(d,w,it.m,base.concat(taken));if(s)break}
+      if(s){const g={k:it.k,title:tr(it.n),s,e:new Date(+s+it.m*6e4)};picks.push(g);taken.push(g);cats.add(it.k);used.add(it.n);n++}
+    }
+  }
+  if(!picks.length)return say(tr(MSG[1]));
+  const btns=['#sugrand','#sugnext','#sugmonth','#sugnextmonth'].map(x=>$(x)),out=$('#sugout'),made=[],tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
+  btns.forEach(x=>x.disabled=true);out.innerHTML='<p>'+tr('Adding ideas to your calendar…')+'</p>';
+  try{
+    for(const g of picks){
+      let ev;
+      if(pocket)ev={cal,allDay:false,s:g.s,e:g.e,title:g.title,loc:'',desc:'',att:[],video:'',link:'',free:false,gid:uid()};
+      else{
+        const j=await gwrite('calendars/'+encodeURIComponent(cal.id)+'/events','POST',{summary:g.title,start:{dateTime:g.s.toISOString(),timeZone:tz},end:{dateTime:g.e.toISOString(),timeZone:tz}});
+        ev=parse(j,cal);ev.gid=j.id;
+      }
+      if(pocket)ev.app=true;putEvent(ev);made.push({g,m:{id:ev.gid,cal:cal.id,pocket}});
+    }
+  }catch(e){say(e.message)}
+  finally{btns.forEach(x=>x.disabled=false)}
+  lastBatch=made;
+  if(!made.length){out.innerHTML='';return}
+  render();
+  out.innerHTML=`<h3><span>${esc(tr(MSG[0],made.length))}</span></h3>`+made.map(({g})=>`<div class="sgc" style="--cc:${CATS[g.k].c}"><span><b>${CATS[g.k].i} ${esc(g.title)}</b><small>${short(g.s)}, ${time(g.s)} ${tr('to')} ${time(g.e)}</small></span></div>`).join('')
+    +`<div class="row"><button id="sugundo" type="button" class="on" title="${tr('Remove all the ideas just added')}">${tr('Undo all')}</button></div>`;
+}
+async function undoBatch(){
+  const b=$('#sugundo');if(b)b.disabled=true;let n=0;
+  for(const x of lastBatch){if(await undoAdd(x.m))n++}
+  lastBatch=[];$('#sugout').innerHTML='';say(tr('Removed {0} ideas.',n));
+}
+$('#sugbtn').onclick=()=>{if(!pocket&&!token&&!data.cals.length)return needConnect();sugAdded=null;drawSug();$('#sug').showModal()};
+$('#sug').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.cat){sugSel.has(b.dataset.cat)?sugSel.delete(b.dataset.cat):sugSel.add(b.dataset.cat);drawSug()}
+  if(b.id==='sugshuf'){sugSeed++;drawSug()}
+  if(b.id==='sugrand')fillWeek();
+  if(b.id==='sugnext')fillWeek('nextweek');
+  if(b.id==='sugmonth')fillWeek('month');
+  if(b.id==='sugnextmonth')fillWeek('nextmonth');
+  if(b.id==='sugundo')undoBatch();
+  if(b.id==='sugun'&&sugAdded&&!sugAdded.removed){const a=sugAdded;undoAdd(a.m).then(ok=>{if(ok)sugAdded={...a,removed:true};drawSug();if(!$('#sug').open)$('#sug').showModal()})}
+  if(b.id==='sugneg'){sugSel=null;drawSug()}
+  if(b.dataset.sg!=null){
+    if(!pocket&&!token)return needConnect();
+    const g=sugs[+b.dataset.sg];$('#sug').close();sugAdded=null;openAdd('',{title:g.title,s:g.s,e:g.e});ideasFlow=$('#add').open;ideasCat=g.k;if(!ideasFlow)showIdeas();
+  }
+});
+
+/* BULK DELETE. Events made here carry a private "zenit" tag in Google Calendar; older ones have none. */
+const bsel=new Set;let bshown=[],barm=false,bbusy=false;
+const bkey=e=>e.cal.id+'|'+e.gid;
+const ideaNames=new Set(Object.values(CATS).flatMap(c=>c.ideas.flatMap(([n])=>[n,ES[n]||n])));
+function bfoot(){const b=$('#bdel');b.disabled=bbusy||!bsel.size;b.textContent=tr(barm?'Tap again to delete {0}':'Delete {0} selected',bsel.size);$('#ball').checked=!!bshown.length&&bshown.every(e=>bsel.has(bkey(e)))}
+function bdraw(){
+  barm=false;
+  const src=$('#bsrc').value,q=$('#bq').value.trim().toLowerCase(),c=$('#bcal').value,from=$('#bfrom').value,to=$('#bto').value,seen=new Set;
+  bshown=data.events.filter(e=>{const k=bkey(e),d=dkey(e.s);
+    if(seen.has(k)||!editable(e))return false;seen.add(k);
+    return(src==='all'||(src==='app'&&e.app)||(src==='idea'&&ideaNames.has(e.title))||(src==='other'&&!e.app))
+      &&(!c||e.cal.id===c)&&(!from||d>=from)&&(!to||d<=to)&&(!q||(e.title+' '+e.loc+' '+e.desc).toLowerCase().includes(q))});
+  bshown.sort($('#bsort').value==='made'?(a,b)=>String(b.made||'').localeCompare(a.made||''):(a,b)=>a.s-b.s);
+  const visible=new Set(bshown.map(bkey));for(const k of bsel)if(!visible.has(k))bsel.delete(k); // never delete what you cannot see
+  $('#blist').innerHTML=bshown.map((e,i)=>`<label><input type="checkbox" data-n="${i}" ${bsel.has(bkey(e))?'checked':''}><span>${e.app?'✦ ':''}${esc(e.title)}<small>${short(e.s)}${e.allDay?'':', '+time(e.s)} · ${esc(e.cal.name)}${e.rec?' · '+tr('repeats (this date only)'):''}${e.made?' · '+tr('created {0}',short(new Date(e.made))):''}</small></span></label>`).join('')||'<p>'+tr('No events match.')+'</p>';
+  bfoot();
+}
+$('#bulkbtn').onclick=()=>{
+  if(!pocket&&!token)return needConnect();
+  bsel.clear();$('#bsrc').value='all';$('#bq').value='';$('#bfrom').value=ymd(new Date);$('#bto').value='';
+  const cals=addCals();$('#bcal').innerHTML=`<option value="">${tr('All calendars')}</option>`+cals.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+  bdraw();$('#bulk').showModal();
+};
+$('#bulk').addEventListener('input',ev=>{
+  const t=ev.target;
+  if(t.dataset.n!=null){const k=bkey(bshown[+t.dataset.n]);t.checked?bsel.add(k):bsel.delete(k);barm=false;return bfoot()}
+  if(t.id==='ball'){bshown.forEach(e=>t.checked?bsel.add(bkey(e)):bsel.delete(bkey(e)))}
+  bdraw();
+});
+$('#bdel').onclick=async()=>{
+  if(!barm){barm=true;return bfoot()}
+  const list=bshown.filter(e=>bsel.has(bkey(e))),gone=[],wasPocket=pocket;
+  bbusy=true;barm=false;bfoot();
+  try{
+    if(!wasPocket&&!canWrite)await grantWrite();
+    for(const e of list){
+      $('#bdel').textContent=tr('Deleting {0} of {1}…',gone.length+1,list.length);
+      const snap={...e};
+      if(!wasPocket)try{await gwrite(evPath(e),'DELETE')}catch(err){if(!/has been deleted|not found/i.test(err.message))throw err}
+      dropEvent(e.gid);bsel.delete(bkey(e));gone.push(snap);
+    }
+  }catch(err){say(err.message)}
+  bbusy=false;
+  if(lastMade&&gone.some(e=>e.gid===lastMade.id)){lastMade=null;$('#undo').hidden=true}
+  wasPocket?saveLocal():saveCal();render();bdraw();
+  if(!gone.length)return;
+  $('#bulk').close();
+  toast(tr('Deleted {0} events.',gone.length),async()=>{if(pocket!==wasPocket)return;let n=0;for(const x of gone)if(await restoreEvent(x,true))n++;toast(tr('Restored {0} events.',n))});
+};
+/* CLOCK: flip-style time beside the date (24h, local time). Click opens the full clock page. */
+(function(){const ds=document.querySelectorAll('#clock .d');let last='';
+  function tick(){const n=new Date,t=String(n.getHours()).padStart(2,'0')+String(n.getMinutes()).padStart(2,'0');
+    if(t!==last){last=t;ds.forEach((d,i)=>d.textContent=t[i])}}
+  tick();setInterval(tick,1000)})();
+/* ZENIT CHAT: talks to the Cloudflare worker "cal" (Pollinations). Only a compact text digest of your events is sent, never the Google token. */
+const CHAT_URL='https://pol.paniaguai.workers.dev'; // change to your worker URL
+let chatMsgs=[],chatKey='',chatGen=0,chatBusy=false,cy={y:0,at:0,events:[]};
+const clog=$('#chatlog');
+function cadd(role,text){const d=document.createElement('div');d.className='cm '+(role==='user'?'me':'bot');d.textContent=text;clog.append(d);clog.scrollTop=clog.scrollHeight;return d}
+/* AI CONNECTION: each person signs in with their own Pollinations account (OAuth + PKCE) and the chat uses their balance.
+   The temporary key stays in sessionStorage: it is cleared when the tab is closed. */
+const POLL_APP_KEY='pk_jhaKLkSrqX3HFSzF'; // paste your Pollinations App Key here (pk_...). It is public, safe to publish
+const POLL_REDIRECT='https://easylandx.github.io/pol/'; // must match the Redirect URI of the App Key exactly
+const sess={get(k){try{return JSON.parse(sessionStorage.getItem(k))}catch{return null}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch{}},del(k){try{sessionStorage.removeItem(k)}catch{}}};
+const aiToken=()=>{const t=sess.get('zenit-ai');return t&&t.exp>Date.now()?t.k:''};
+const b64u=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const rand=()=>b64u(crypto.getRandomValues(new Uint8Array(32)));
+Object.assign(ES,{"🔑 Connect AI":"🔑 Conectar IA","Disconnect AI":"Desconectar IA","Connect your Pollinations account to chat with Zenit":"Conecta tu cuenta de Pollinations para chatear con Zenit","To chat with me, tap “🔑 Connect AI” and sign in to Pollinations. Adding events and ideas work without it.":"Para chatear conmigo, pulsa «🔑 Conectar IA» e inicia sesión en Pollinations. Añadir eventos e ideas funciona sin conectarlo.","The AI chat is not set up yet.":"El chat con IA aún no está configurado.","Your AI session has ended. Tap “🔑 Connect AI” again.":"Tu sesión de IA ha terminado. Vuelve a pulsar «🔑 Conectar IA».","Your Pollinations balance has run out. Top it up and try again.":"Tu saldo de Pollinations se ha agotado. Recárgalo y vuelve a intentarlo.","Could not connect the AI. Please try again.":"No se ha podido conectar la IA. Inténtalo de nuevo."});
+function aiBtn(){const b=$('#aikey');b.textContent=tr(aiToken()?'Disconnect AI':'🔑 Connect AI');b.title=tr('Connect your Pollinations account to chat with Zenit')}
+function aiReset(){aiBtn();chatKey='';chatSync()} // fresh conversation after connecting or disconnecting
+async function aiConnect(){
+  if(aiToken()){sess.del('zenit-ai');return aiReset()}
+  if(!POLL_APP_KEY)return void cadd('bot',tr('The AI chat is not set up yet.'));
+  const verifier=rand(),state=rand(),challenge=b64u(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))));
+  sess.set('zenit-pkce',{verifier,state});
+  location.assign('https://enter.pollinations.ai/authorize?'+new URLSearchParams({response_type:'code',client_id:POLL_APP_KEY,redirect_uri:POLL_REDIRECT,state,code_challenge:challenge,code_challenge_method:'S256',models:'openai/gpt-5.4-nano',budget:'1',expiry:'7'}));
+}
+async function aiReturn(){ // back from Pollinations: swap the one-time code for a temporary key
+  const back=window.aiBack,p=sess.get('zenit-pkce');if(!back)return;
+  window.aiBack=null;sess.del('zenit-pkce');
+  if(!back.code||!p||back.state!==p.state)return;
+  try{
+    const r=await fetch('https://enter.pollinations.ai/api/oauth/token',{method:'POST',body:new URLSearchParams({grant_type:'authorization_code',code:back.code,client_id:POLL_APP_KEY,redirect_uri:POLL_REDIRECT,code_verifier:p.verifier})});
+    const j=await r.json();if(!r.ok||!j.access_token)throw 0;
+    sess.set('zenit-ai',{k:j.access_token,exp:Date.now()+(j.expires_in||3600)*1000});aiReset();
+  }catch{cadd('bot',tr('Could not connect the AI. Please try again.'))}
+}
+$('#aikey').onclick=aiConnect;
+async function chatYear(){ // whole current year, fetched when you first ask, cached 10 min
+  const y=new Date().getFullYear();
+  if(!token||pocket||(cy.y===y&&Date.now()-cy.at<6e5))return;
+  const cals=real.cals;
+  const res=await Promise.allSettled(cals.map(c=>api('calendars/'+encodeURIComponent(c.id)+'/events',{timeMin:new Date(y,0,1).toISOString(),timeMax:new Date(y+1,0,1).toISOString(),singleEvents:true,orderBy:'startTime',maxResults:2500})));
+  cy={y,at:Date.now(),events:res.flatMap((r,i)=>r.status==='fulfilled'?r.value.filter(v=>v.status!=='cancelled'&&!v.attendees?.some(a=>a.self&&a.responseStatus==='declined')).map(v=>parse(v,cals[i])):[])};
+}
+function chatCtx(){
+  const now=new Date,y=now.getFullYear(),t0=day(now),t1=day(now,1),wEnd=day(monday(now),7),mEnd=new Date(y,now.getMonth()+1,1),yEnd=new Date(y+1,0,1);
+  const yearOk=pocket||cy.y===y;
+  const src=[...data.events,...(pocket?(yr===y?yearEvents():[]):(cy.y===y?cy.events:[]))],seen=new Set;
+  const ev=src.filter(e=>{const k=e.cal.id+'|'+e.title+'|'+(+e.s);if(seen.has(k)||hidden.has(e.cal.id))return false;seen.add(k);return e.e>t0&&e.s<yEnd}).sort((a,b)=>a.s-b.s);
+  const line=e=>short(e.s)+' '+(e.allDay?'all day'+(day(e.e,-1)>e.s?' until '+short(day(e.e,-1)):''):time(e.s)+'-'+time(e.e))+' | '+e.title.slice(0,70)+(e.loc&&!e.loc.startsWith('http')?' @ '+e.loc.slice(0,40):'')+' | '+e.cal.name.slice(0,20);
+  const parts={'TODAY':[],'REST OF THIS WEEK':[],'REST OF THIS MONTH':[],'REST OF THE YEAR':[]},per={};
+  for(const e of ev){
+    parts[on(e,t0,t1)?'TODAY':on(e,t1,wEnd)?'REST OF THIS WEEK':e.s<mEnd?'REST OF THIS MONTH':'REST OF THE YEAR'].push(e);
+    const m=fmt(e.s<t0?t0:e.s,{month:'short'});per[m]=(per[m]||0)+1;
+  }
+  let out='NOW: '+fmt(now,{weekday:'long',year:'numeric',month:'long',day:'numeric'})+', '+time(now)+'\nSOURCE: '+(pocket?'POCKET MODE, a calendar kept in this browser':token?(canWrite?'Google Calendar':'Google Calendar, read only'):'saved copy from '+savedWhen()+', may be out of date')+'\nCALENDARS: '+data.cals.filter(c=>!hidden.has(c.id)).map(c=>c.name).join(', ').slice(0,200);
+  if(yearOk)out+='\nUPCOMING EVENTS PER MONTH: '+Object.entries(per).map(([m,n])=>m+' '+n).join(', ');
+  let left=6800-out.length;
+  for(const k in parts){
+    if(k==='REST OF THE YEAR'&&!yearOk){out+='\n'+k+': not loaded yet (it loads when the person asks a question)';continue}
+    const l=parts[k];out+='\n'+k+' ('+l.length+'):';if(!l.length){out+=' none';continue}
+    let n=0;for(const e of l){const t='\n'+line(e);if(t.length>left-60)break;out+=t;left-=t.length;n++}
+    if(n<l.length)out+='\n(+'+(l.length-n)+' more not shown)';
+  }
+  return out;
+}
+async function talk(text,show){
+  if(chatBusy)return;
+  const key=aiToken();
+  if(!key){if(show)cadd('user',text);aiBtn();return void cadd('bot',tr('To chat with me, tap “🔑 Connect AI” and sign in to Pollinations. Adding events and ideas work without it.'))}
+  chatBusy=true;const gen=chatGen;
+  if(show)cadd('user',text);
+  chatMsgs.push({role:'user',content:text});
+  const wait=cadd('bot','…');wait.classList.add('typing');
+  try{
+    if(show)await chatYear();
+    const r=await fetch(CHAT_URL+'/chat',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify({messages:chatMsgs.slice(-10),context:chatCtx(),lang:LANG})});
+    const j=await r.json();
+    if(r.status===401){sess.del('zenit-ai');aiBtn()}
+    if(!r.ok||!j.reply)throw Object.assign(Error(j.error?.message||'No reply'),{status:r.status});
+    if(gen!==chatGen)return wait.remove();
+    wait.textContent=j.reply;wait.classList.remove('typing');chatMsgs.push({role:'assistant',content:j.reply});speak(j.reply);
+  }catch(e){
+    if(gen===chatGen){wait.textContent=tr(e.status===401?'Your AI session has ended. Tap “🔑 Connect AI” again.':e.status===402?'Your Pollinations balance has run out. Top it up and try again.':'I could not reach my brain just now. Please try again in a moment.');wait.classList.remove('typing');chatMsgs.pop()}
+  }finally{if(gen===chatGen)chatBusy=false;clog.scrollTop=clog.scrollHeight}
+}
+function chatSync(){ // starts a fresh conversation (with a greeting) whenever the data source changes
+  const k0=pocket?'pocket':real.cals.length?'real':'none',key=k0+LANG;
+  if(key===chatKey)return;
+  chatKey=key;chatGen++;chatBusy=false;chatMsgs=[];clog.textContent='';if(typeof stopVoice==='function')stopVoice();
+  if(k0==='none')return cadd('bot',tr('Hi, I’m Zenit 👋 Connect Google Calendar or try Pocket Mode, and I’ll go through your day, week, month and year with you.'));
+  talk(tr('Hello! Greet me warmly in one short line, then remind me of today’s events and anything important coming up this week. Keep it brief.'),false);
+}
+/* CHAT ADD: write “add lunch with Ana Friday 2pm” (English or Spanish) and Zenit reads the title, day, time and length
+   itself, creates the event straight away and shows Undo in the chat. Local rules only: the sentence is never sent anywhere
+   except to Google Calendar as the finished event. If something essential is missing, Zenit asks one short question. */
+const WDAY={sunday:0,domingo:0,monday:1,lunes:1,tuesday:2,martes:2,wednesday:3,miercoles:3,thursday:4,jueves:4,friday:5,viernes:5,saturday:6,sabado:6};
+const MON={ene:0,jan:0,feb:1,mar:2,abr:3,apr:3,may:4,jun:5,jul:6,ago:7,aug:7,sep:8,set:8,oct:9,nov:10,dic:11,dec:11};
+const MONRE='january|february|march|april|may|june|july|august|september|sept|october|november|december|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|jan|feb|mar|apr|jun|jul|aug|sep|oct|nov|dec|ene|abr|ago|dic';
+const WDRE='sunday|monday|tuesday|wednesday|thursday|friday|saturday|domingo|lunes|martes|miercoles|jueves|viernes|sabado';
+const ADDRE=/^\s*(?:please\s+|por favor\s+)?(?:add|create|schedule|book|new event|remind me to|anade|anadir|agrega|agregar|crea|crear|programa|programar|apunta|apuntar|reserva|reservar|recuerdame|nuevo evento)\b(?!\s+(?:up|together)\b)/i;
+const ADDRE_RAW=/^\s*(?:please\s+|por favor\s+)?(?:add|create|schedule|book|new event|remind me to|a[ñn]ade|a[ñn]adir|agrega|agregar|crea|crear|programa|programar|apunta|apuntar|reserva|reservar|recu[ée]rdame|nuevo evento)\b(?!\s+(?:up|together)\b)/i;
+function parseAdd(text,now=new Date){
+  const MAP={á:'a',é:'e',í:'i',ó:'o',ú:'u',ü:'u',ñ:'n',Á:'a',É:'e',Í:'i',Ó:'o',Ú:'u',Ü:'u',Ñ:'n'};
+  const st={s:String(text),n:''};st.n=st.s.replace(/[A-ZÁÉÍÓÚÜÑáéíóúüñ]/g,c=>MAP[c]||c.toLowerCase());
+  const cut=(re,ok)=>{const m=re.exec(st.n);if(!m||(ok&&!ok(m)))return null;const a=m.index,b=a+m[0].length;
+    st.s=st.s.slice(0,a)+' '+st.s.slice(b);st.n=st.n.slice(0,a)+' '+st.n.slice(b);return m};
+  const t0=day(now),assumed=[];let date=null,wd=null,part=null,t1=null,t2=null,dur=0,allDay=false,m;
+  const AP='(am|pm|a\\.m\\.|p\\.m\\.)',TM='(\\d{1,2})(?::(\\d{2}))?\\s*'+AP+'?';
+  const mk=(h,mi,ap)=>({h:+h,mi:+(mi||0),ap:(ap||'').replace(/\./g,'')});
+  // 1. the verb and filler words at the start
+  cut(/^\s*(?:please\s+|por favor\s+)?(?:remind me to|recuerdame que|recuerdame|add|create|schedule|book|set up|make|new event|nuevo evento|anade|anadir|agrega|agregar|crea|crear|programa|programar|apunta|apuntar|reserva|reservar|ponme|pon)\b(?:\s+me)?(?:\s+(?:an?|un|una))?(?:\s+(?:new|nuevo|nueva))?(?:\s+(?:event|evento))?(?:\s+(?:called|named|titled|llamado|llamada|que se llame))?\s*[:\-]?/);
+  cut(/\b(?:to|in|on|into|en|a)\s+(?:my\s+|mi\s+|el\s+)?(?:google\s+)?(?:calendar|calendario|agenda)\b/);
+  // 2. how long
+  if(m=cut(/\b(?:for|durante|por|de duracion)\s+(\d+(?:[.,]\d+)?|an?|one|una?|media|half)\s*(hours?|hrs?|h|horas?|minutes?|mins?|min|minutos?)\b(?:\s+(?:and a half|y media))?/))
+    dur=durOf(m[1],m[2],/half|media/.test(m[0]));
+  // 3. all day
+  if(cut(/\b(?:all[ -]day|todo el dia|dia completo)\b/))allDay=true;
+  // 4. parts of the day and times with “de la tarde”
+  if(m=cut(/\b(?:(?:a las|a la|las|at)\s+)?(\d{1,2})(?::(\d{2}))?\s*(?:h\s*)?de la (manana|tarde|noche)\b/))t1=mk(m[1],m[2],'')&&Object.assign(mk(m[1],m[2],''),{pp:{manana:'morning',tarde:'afternoon',noche:'night'}[m[3]]});
+  if(m=cut(/\besta\s+(manana|tarde|noche)\b/)){date=t0;part={manana:'morning',tarde:'afternoon',noche:'night'}[m[1]]}
+  else if(m=cut(/\b(?:por|en|de)\s+la\s+(manana|tarde|noche)\b/))part={manana:'morning',tarde:'afternoon',noche:'night'}[m[1]];
+  else if(m=cut(/\bthis\s+(morning|afternoon|evening)\b/)){date=t0;part=m[1]==='evening'?'night':m[1]}
+  else if(cut(/\btonight\b/)){date=t0;part='night'}
+  // 5. the day
+  if(!date){
+    if(m=cut(/\b(\d{4})-(\d{2})-(\d{2})\b/))date=new Date(+m[1],+m[2]-1,+m[3]);
+    else if(cut(/\b(?:(?:on|for|para|el)\s+)?(?:the\s+)?(?:day after tomorrow|pasado manana)\b/))date=day(t0,2);
+    else if(cut(/\b(?:(?:for|para)\s+)?(?:tomorrow|tmrw|tomorow|manana)\b/))date=day(t0,1);
+    else if(cut(/\b(?:(?:for|para)\s+)?(?:today|hoy)\b/))date=t0;
+    else if(m=cut(/\b(?:in|en)\s+(\d{1,3})\s+(days?|weeks?|dias?|semanas?)\b/))date=day(t0,+m[1]*(/^(w|s)/.test(m[2])?7:1));
+    else if(m=cut(new RegExp('\\b(?:(?:on|for|para|el)\\s+)?(?:(next|this|proximo|el proximo|este|el)\\s+)?('+WDRE+')(?:\\s+(?:que viene|proximo))?\\b')))wd={i:WDAY[m[2]],next:/next|proximo|que viene/.test(m[0])};
+    else if(m=cut(new RegExp('\\b(?:(?:on|for|para|el)\\s+)?('+MONRE+')\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:,?\\s+(\\d{4}))?\\b')))date=md(MON[m[1].slice(0,3)],+m[2],m[3]);
+    else if(m=cut(new RegExp('\\b(?:(?:on|for|para|el)\\s+)?(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+|de\\s+)?('+MONRE+')\\.?(?:,?\\s+(?:de\\s+)?(\\d{4}))?\\b')))date=md(MON[m[2].slice(0,3)],+m[1],m[3]);
+    else if(m=cut(/\b(?:(?:on|for|para|el)\s+)?(\d{1,2})[\/.](\d{1,2})(?:[\/.](\d{2,4}))?\b(?![:\d])/)){
+      let a=+m[1],b=+m[2];const us=/^en-US/i.test(navigator.language||'');
+      let d=a,mo=b;if(a>12||(!us&&b<=12))[d,mo]=[a,b];else[d,mo]=[b,a];
+      date=md(mo-1,d,m[3]&&(m[3].length===2?'20'+m[3]:m[3]));
+    }
+  }
+  function md(mo,d,y){let dt=new Date(y?+y:now.getFullYear(),mo,d);if(!y&&dt<t0)dt=new Date(now.getFullYear()+1,mo,d);return dt}
+  // 6. the time: a range first, then a single time, then words like noon
+  if(!t1){
+    if(m=cut(new RegExp('\\b(?:(?:from|between|de|desde|entre|at|a las)\\s+)?(?:las\\s+|la\\s+)?'+TM+'\\s*(?:to|until|till|and|a|y|hasta|-|–)\\s*(?:las\\s+|la\\s+)?'+TM+'(?![\\d:])'),
+        x=>/^(from|between|de|desde|entre)\b/.test(x[0].trim())||x[3]||x[6]||x[2]||x[5])){
+      t1=mk(m[1],m[2],m[3]);t2=mk(m[4],m[5],m[6]);
+      if(!t1.ap&&t2.ap){t1.ap=t2.ap;if(t1.h>t2.h&&t1.h!==12)t1.ap=t2.ap==='pm'?'am':'pm'}
+    }
+    else if(m=cut(/\b(?:(?:at|@|around|about|a las|a la|sobre las|las)\s+)?(\d{1,2}):(\d{2})\s*(am|pm|a\.m\.|p\.m\.)?(?![\d])(?:\s*(?:h|hrs?|horas?)\b)?/))t1=mk(m[1],m[2],m[3]||(/^0\d$/.test(m[1])?'am':''));
+    else if(m=cut(/\b(?:(?:at|@|around|about|a las|a la|sobre las|las)\s+)?(\d{1,2})\s*(am|pm|a\.m\.|p\.m\.)(?![a-z])/))t1=mk(m[1],0,m[2]);
+    else if(m=cut(/\b(?:at|@|around|about|a las|a la|sobre las|las)\s+(\d{1,2})(?:\s*(?:h|hrs?|horas?)\b)?(?![\d:])/))t1=mk(m[1],0,'');
+    else if(m=cut(/\b(?:from|desde las|desde|de las|starting at|starting)\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)?(?![\d:])/))t1=mk(m[1],m[2],m[3]);
+    else if(m=cut(/\b(\d{1,2})\s?h\b/,x=>+x[1]>=0&&+x[1]<=23))t1=mk(m[1],0,'');
+    else if(cut(/\b(?:noon|midday|mediodia)\b/))t1=mk(12,0,'pm');
+    else if(cut(/\b(?:midnight|medianoche)\b/))t1=mk(0,0,'am');
+  }
+  if(!part){
+    if(m=cut(/\b(?:(?:in the|in)\s+)?(morning|afternoon|evening)\b/))part=m[1]==='evening'?'night':m[1];
+  }
+  if(!dur&&(m=cut(/\b(\d+(?:[.,]\d+)?)\s*(hours?|hrs?|minutes?|mins?|min|horas?|minutos?)\b/)))dur=durOf(m[1],m[2],false);
+  function durOf(n,u,half){let v=/^(an?|one|una?)$/.test(n)?1:/^(half|media)$/.test(n)?.5:parseFloat(String(n).replace(',','.'));if(/^(h|hr|hrs|hour|hours|hora|horas)$/.test(u))v*=60;if(half)v+=30;return Math.round(v)}
+  // 7. the title is what is left
+  let title=st.s.replace(/\s+/g,' ').trim(),pv;
+  do{pv=title;title=title.replace(/^(?:(?:on|at|for|in|the|to|el|la|en|de|del|para|and|y|@)\s+|[,.;:\-–]\s*)/i,'').replace(/\s*(?:\b(?:on|at|for|in|the|to|el|la|en|de|del|para|and|y|a|@)|[,.;:\-–])$/i,'').trim()}while(title!==pv);
+  title=title.replace(/^(?:me\s+)/i,'');
+  if(title)title=(title[0].toUpperCase()+title.slice(1)).slice(0,200);
+  const low=title.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const meal=/\b(breakfast|desayuno)\b/.test(low)?[8.5,60]:/\b(lunch|almuerzo|comida|brunch)\b/.test(low)?[13.5,90]:/\b(dinner|supper|cena)\b/.test(low)?[20.5,90]:null;
+  const ctx=/\b(dinner|supper|cena)\b/.test(low)?'pm':/\b(breakfast|desayuno)\b/.test(low)?'am':'';
+  if(!title)return{missing:'title'};
+  const PART={morning:9*60,afternoon:15*60,night:20*60};
+  // 8. turn the pieces into minutes
+  let amb=false;
+  const res=t=>{let{h,mi,ap}=t;if(h>23||mi>59)return null;const pp=t.pp||part||'';
+    if(ap==='pm'&&h<12)h+=12;else if(ap==='am'&&h===12)h=0;
+    else if(!ap&&h<=12){
+      if(pp==='morning'||ctx==='am'){if(h===12)h=0}
+      else if(pp||ctx==='pm'){if(h<12)h+=12}
+      else if(h>=1&&h<=6){h+=12;amb=true}
+      else if(h>=7&&h<=11)amb=true;
+    }return h*60+mi};
+  let sm=null,em=null;
+  if(t1){sm=res(t1);if(sm===null)return{missing:'when'}}
+  else if(allDay){}
+  else if(part)sm=PART[part];
+  else if(meal)sm=Math.round(meal[0]*60);
+  if(t2){em=res(Object.assign({},t2,{pp:t1&&t1.pp}));if(em!==null){if(em<=sm)em+=12*60;if(em<=sm)em=null}}
+  if(!t1&&!allDay&&sm!==null)assumed.push('deftime');
+  if(amb)assumed.push('ampm');
+  const hasDay=!!(date||wd);
+  if(!hasDay&&sm===null&&!allDay)return{missing:'when',title};
+  if(hasDay&&sm===null&&!allDay){
+    const dd=date||(wd&&day(t0,(wd.i-t0.getDay()+7)%7||(wd.next?7:0)));
+    return{missing:'time',title,date:dd};
+  }
+  const mkStart=d=>allDay?new Date(d.getFullYear(),d.getMonth(),d.getDate()):new Date(d.getFullYear(),d.getMonth(),d.getDate(),Math.floor(sm/60),sm%60);
+  let s;
+  if(wd){let off=(wd.i-t0.getDay()+7)%7;if(wd.next&&off===0)off=7;s=mkStart(day(t0,off));
+    if(!wd.next&&off===0&&!allDay&&s<=now)s=mkStart(day(t0,7))}
+  else if(date)s=mkStart(date);
+  else{s=mkStart(t0);if(!allDay&&s<=now){s=mkStart(day(t0,1));assumed.push('rolled')}}
+  const explicit=!!(date||wd||t1||allDay);
+  if(allDay)return{title,s,e:new Date(s.getFullYear(),s.getMonth(),s.getDate()+1),allDay:true,assumed,explicit};
+  const mins=em!==null?em-sm:(dur||(meal?meal[1]:60));
+  return{title,s,e:new Date(+s+mins*6e4),allDay:false,assumed,explicit};
+}
+/* Without the word “add”: a short sentence that is not a question and has a clear day or time is treated as an event. */
+const NOTEVENT=/^\s*(?:(?:what|when|where|who|whom|whose|why|how|which|show|give|tell|list|find|check|search|explain|help|thanks?|thank|hi|hello|hey|ideas?|suggest|inspire|surprise|i|i'm|i’m|we|you|it|there|qu[eé]|cu[aá]ndo|d[oó]nde|qui[eé]n|c[oó]mo|cu[aá]l|cu[aá]nto|tengo|tienes|hay|estoy|est[aá]s|dime|mu[eé]strame|dame|busca|ayuda|gracias|hola)\b|(?:do|does|did|am|is|are|was|were|can|could|will|would|should|have|has)\s+(?:i|we|you|he|she|they|it|my|the|there|any|anything)\b)/i;
+function implicitEvent(t){
+  if(t.length>140||/\?|¿/.test(t)||NOTEVENT.test(t))return false;
+  try{const p=parseAdd(t);return !p.missing&&p.explicit}catch{return false}
+}
+let chatPend='';
+const ESRE=/\b(anade|anadir|agrega|agregar|crea|crear|programa|programar|apunta|apuntar|reserva|reservar|recuerdame|manana|hoy|lunes|martes|miercoles|jueves|viernes|sabado|domingo|cita|reunion|comida|cena|desayuno|almuerzo|por la|de la|a las|todo el dia|proximo)\b/;
+const isEs=t=>ESRE.test(String(t).replace(/[ÁÉÍÓÚÑáéíóúñ]/g,c=>({á:'a',é:'e',í:'i',ó:'o',ú:'u',ñ:'n',Á:'a',É:'e',Í:'i',Ó:'o',Ú:'u',Ñ:'n'})[c]).toLowerCase());
+const CL={
+  en:{added:'Added ✓',to:'to',all:'all day',undo:'Undo',gone:'Removed ✓',adding:'Adding…',cancel:'Okay, cancelled.',
+    title:'What should I call the event?',when:'When is it? For example “tomorrow 3pm” or “Friday at 6”.',
+    time:(t,d)=>`What time is “${t}” on ${d}? Say a time like 3pm, or “all day”.`,
+    clash:x=>`Heads-up: this overlaps with “${x}”.`,nocal:'I could not find a calendar you can add to. Press Refresh and try again.',
+    rolled:'That time had already passed today, so I used tomorrow.',ampm:'I guessed AM or PM. Tap Undo if that is wrong.',deftime:'You gave no time, so I used a usual one.'},
+  es:{added:'Añadido ✓',to:'a',all:'todo el día',undo:'Deshacer',gone:'Eliminado ✓',adding:'Añadiendo…',cancel:'Vale, cancelado.',
+    title:'¿Cómo llamo al evento?',when:'¿Cuándo es? Por ejemplo “mañana a las 15:00” o “el viernes a las 18:00”.',
+    time:(t,d)=>`¿A qué hora es “${t}” el ${d}? Di una hora como las 15:00, o “todo el día”.`,
+    clash:x=>`Ojo: coincide con “${x}”.`,nocal:'No encuentro un calendario donde pueda añadir. Pulsa Refresh e inténtalo otra vez.',
+    rolled:'Esa hora ya pasó hoy, así que usé mañana.',ampm:'He supuesto a. m. o p. m. Pulsa Deshacer si no es correcto.',deftime:'No dijiste hora, así que usé una habitual.'}
+};
+async function chatAdd(raw){
+  let t=raw.trim();
+  if(chatPend&&/^(cancel|never ?mind|forget it|no|stop|cancela|cancelar|olvidalo|olvídalo|vale no)\b/i.test(t)){const L=CL[isEs(chatPend)?'es':LANG];chatPend='';cadd('user',t);return void cadd('bot',L.cancel)}
+  cadd('user',t);
+  const full=chatPend?chatPend+' '+t:t;
+  // a calendar named in the sentence: “in my Work calendar”
+  const cals=addCals();let cal=cals.find(c=>c.primary)||cals[0],txt=full;
+  for(const re of[/\b(?:en|a)\s+(?:mi\s+|el\s+)?(?:calendario|agenda)\s+(?:de\s+)?([^,.]+?)\s*$/i,/\b(?:in|on|to|into|en|a)\s+(?:my\s+|mi\s+|el\s+)?([^,.]{1,30}?)\s+(?:calendar|calendario|agenda)\b/i]){
+    const cm=re.exec(full);if(!cm)continue;
+    const want=cm[1].toLowerCase().replace(/^google\s*/,'').trim(),f=want&&cals.find(c=>c.name.toLowerCase().includes(want)||want.includes(c.name.toLowerCase()));
+    if(f){cal=f;txt=full.replace(cm[0],' ');break}
+  }
+  const L=CL[isEs(full)?'es':LANG],p=parseAdd(txt);
+  if(p.missing){chatPend=full;
+    if(p.missing==='title')return void cadd('bot',L.title);
+    if(p.missing==='when')return void cadd('bot',L.when);
+    return void cadd('bot',L.time(p.title,short(p.date)));
+  }
+  chatPend='';
+  if(!cal)return void cadd('bot',L.nocal);
+  chatBusy=true;const bub=cadd('bot',L.adding);
+  try{
+    const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;let ev;
+    if(pocket)ev={cal,allDay:p.allDay,s:p.s,e:p.e,title:p.title,loc:'',desc:'',att:[],video:'',link:'',free:false,gid:uid()};
+    else{
+      const body={summary:p.title,...(p.allDay?{start:{date:ymd(p.s)},end:{date:ymd(p.e)}}:{start:{dateTime:p.s.toISOString(),timeZone:tz},end:{dateTime:p.e.toISOString(),timeZone:tz}})};
+      const j=await gwrite('calendars/'+encodeURIComponent(cal.id)+'/events','POST',body);
+      ev=parse(j,cal);ev.gid=j.id;
+    }
+    const clash=p.allDay?null:data.events.find(x=>!x.allDay&&!x.free&&!hidden.has(x.cal.id)&&x.s<ev.e&&x.e>ev.s);
+    if(pocket)ev.app=true;putEvent(ev);const rec=lastMade={id:ev.gid,cal:ev.cal.id,pocket};$('#undo').hidden=false;render();
+    const when=short(ev.s)+(p.allDay?', '+L.all:', '+time(ev.s)+' '+L.to+' '+time(ev.e));
+    bub.textContent='';
+    const h=document.createElement('div');h.textContent=L.added+' '+ev.title;h.style.fontWeight='600';
+    const w=document.createElement('div');w.textContent=when+' · '+ev.cal.name;
+    bub.append(h,w);
+    for(const a of p.assumed){const d=document.createElement('div');d.textContent=L[a];d.style.opacity='.8';bub.append(d)}
+    if(clash){const d=document.createElement('div');d.textContent=L.clash(clash.title);bub.append(d)}
+    const u=document.createElement('button');u.type='button';u.textContent=L.undo;u.title=L.undo;
+    u.onclick=async()=>{u.disabled=true;if(await undoAdd(rec)){bub.textContent=L.gone+' '+ev.title}else u.disabled=false};
+    bub.append(u);
+    speak(L.added.replace('✓','')+ev.title+', '+when);
+  }catch(e){bub.textContent=e.message}
+  finally{chatBusy=false;clog.scrollTop=clog.scrollHeight}
+}
+function chatSend(t){
+  t=t.trim();if(!t||chatBusy)return;
+  if(chatKey.startsWith('none')){cadd('user',t);return void cadd('bot',tr('Connect Google Calendar or turn on Pocket Mode first, then ask me anything about your events.'))}
+  if(/^(suggest|ideas?|inspire me|surprise me|sugerencias?|sugi[eé]reme|ins?p[ií]rame|sorpr[eé]ndeme)\b/i.test(t)){cadd('user',t);cadd('bot',tr('Here are ideas that fit your free gaps this week.'));return void $('#sugbtn').click()}
+  if(ADDRE_RAW.test(t)){chatPend='';return void chatAdd(t)}
+  if(chatPend)return void chatAdd(t);
+  if(implicitEvent(t))return void chatAdd(t);
+  stopVoice();talk(t,true);
+}
+/* Read aloud: Zenit speaks each reply with the browser's built-in voice (no server, no cost). */
+let voiceOn=store.get('voice')!=='0';
+const hasTTS='speechSynthesis' in window;
+function voiceBtn(){const b=$('#voice');b.hidden=!hasTTS;b.textContent=tr(voiceOn?'🔊 Voice on':'🔇 Voice off');b.setAttribute('aria-pressed',voiceOn)}
+function stopVoice(){if(hasTTS){clearTimeout(speakT);speechSynthesis.cancel()}}
+let speakT=0,ttsReady=false,silentA=null;
+/* iPhone: speech must be unlocked by a real tap (touchend/click), must play as "playback" audio so the silent switch doesn't mute it, and needs a short pause after cancel(). */
+function unlockVoice(){
+  if(!hasTTS||ttsReady)return;ttsReady=true;
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  try{silentA=new Audio('data:audio/wav;base64,UklGRvQHAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YdAHAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==');silentA.setAttribute('playsinline','');silentA.volume=.01;const p=silentA.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}
+  try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}
+}
+function speak(t){
+  if(!voiceOn||!hasTTS)return;
+  const clean=String(t).replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\uFE0F]/gu,'').replace(/\s*\|\s*/g,', ').replace(/\s+/g,' ').trim();
+  if(!clean)return;
+  const w=clean.toLowerCase(),score=re=>(w.match(re)||[]).length;
+  const es=score(/[¿¡ñáéíóú]|\b(el|la|los|las|que|hoy|tienes|tu|hola|buenos|buenas|con|para|una|hay)\b/g),en=score(/\b(the|you|your|today|hello|hi|have|with|and|is|are|this|week)\b/g);
+  const lang=es>en?'es-ES':'en-US';
+  clearTimeout(speakT);
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  speechSynthesis.cancel();
+  speakT=setTimeout(()=>{
+    const u=new SpeechSynthesisUtterance(clean);u.lang=lang;u.rate=1;u.volume=1;
+    const vs=speechSynthesis.getVoices();
+    const v=vs.find(x=>x.lang.replace('_','-').toLowerCase()===lang.toLowerCase())||vs.find(x=>x.lang.toLowerCase().startsWith(lang.slice(0,2)));
+    if(v)u.voice=v;
+    speechSynthesis.resume();
+    speechSynthesis.speak(u);
+  },150);
+}
+$('#voice').onclick=()=>{voiceOn=!voiceOn;store.set('voice',voiceOn?'1':'0');voiceBtn();unlockVoice();if(!voiceOn)stopVoice();else speak(LANG==='es'?'Voz activada':'Voice on')};
+voiceBtn();
+// Browsers only allow speech after a tap. iPhone Safari counts touchend/click (not pointerdown), so unlock on those.
+['touchend','click','keydown'].forEach(ev=>addEventListener(ev,unlockVoice,{passive:true}));
+if(hasTTS)speechSynthesis.onvoiceschanged=()=>{};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&hasTTS)speechSynthesis.resume()});
+addEventListener('pagehide',stopVoice);
+
+$('#chatform').onsubmit=e=>{e.preventDefault();const i=$('#chatin'),t=i.value;i.value='';chatSend(t)};
+$('#chatchips').onclick=e=>{const b=e.target.closest('button');if(b)chatSend(b.dataset.ask)};
+
+/* ---- EXPORT / IMPORT: .ics (any calendar app) and .json (Zenit backup) ----
+   Export writes the events of the mode you are in. Import always lands in Pocket Mode, saved in this browser. */
+const ioMsg=t=>{$('#iomsg').textContent=t||''};
+function ioCount(){$('#iocount').textContent=(pocket?tr('Pocket Mode'):'Google Calendar')+' · '+nev(data.events.length)}
+function ioOpen(){ioCount();ioMsg('');$('#iodlg').showModal()}
+$('#iobtn').onclick=ioOpen;
+function saveFile(name,text,type){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;
+  document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
+}
+const icsEsc=t=>String(t??'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+const icsUnesc=t=>String(t).replace(/\\[nN]/g,'\n').replace(/\\([,;\\])/g,'$1');
+function icsFold(l){ // lines are folded at 75 octets
+  const enc=new TextEncoder();if(enc.encode(l).length<=75)return l;
+  const parts=[];let cur='',n=0,max=75;
+  for(const ch of l){const b=enc.encode(ch).length;if(n+b>max){parts.push(cur);cur='';n=0;max=74}cur+=ch;n+=b}
+  parts.push(cur);return parts.join('\r\n ');
+}
+const icsUtc=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');
+const icsDay=d=>ymd(d).replace(/-/g,'');
+function buildIcs(list){
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//EasyLandX//Zenit//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Zenit'],stamp=icsUtc(new Date);
+  list.forEach((e,i)=>{
+    const id=String(e.gid||'zenit-'+i+'-'+(+e.s)).replace(/[\r\n]/g,''),all=!!e.allDay;
+    const end=all?(e.e>e.s?e.e:day(e.s,1)):(e.e>e.s?e.e:new Date(+e.s+36e5));
+    L.push('BEGIN:VEVENT','UID:'+id+(id.includes('@')?'':'@zenit'),'DTSTAMP:'+stamp,
+      all?'DTSTART;VALUE=DATE:'+icsDay(e.s):'DTSTART:'+icsUtc(e.s),
+      all?'DTEND;VALUE=DATE:'+icsDay(end):'DTEND:'+icsUtc(end),'SUMMARY:'+icsEsc(e.title));
+    if(e.loc)L.push('LOCATION:'+icsEsc(e.loc));
+    const d=[e.desc,e.video&&!(e.loc+' '+e.desc).includes(e.video)?e.video:''].filter(Boolean).join('\n');
+    if(d)L.push('DESCRIPTION:'+icsEsc(d));
+    L.push('CATEGORIES:'+icsEsc(e.cal.name),'X-ZENIT-CAL:'+icsEsc(e.cal.name),'X-ZENIT-COLOR:'+e.cal.color);
+    if(e.free)L.push('TRANSP:TRANSPARENT');
+    if(url(e.link))L.push('URL:'+e.link);
+    L.push('END:VEVENT');
+  });
+  L.push('END:VCALENDAR');
+  return L.map(icsFold).join('\r\n')+'\r\n';
+}
+function buildJson(list){
+  return JSON.stringify({app:'Zenit',format:1,exported:new Date().toISOString(),source:pocket?'pocket':'google',
+    calendars:data.cals.map(c=>({id:c.id,name:c.name,color:c.color})),
+    events:list.map(e=>({id:e.gid||undefined,calendar:e.cal.id,title:e.title,allDay:!!e.allDay,
+      start:e.allDay?ymd(e.s):e.s.toISOString(),end:e.allDay?ymd(e.e):e.e.toISOString(),
+      location:e.loc||'',description:e.desc||'',attendees:e.att||[],video:e.video||'',free:!!e.free}))},null,2);
+}
+$('#exics').onclick=()=>{const l=data.events;if(!l.length)return ioMsg(tr('There are no events to export yet.'));
+  saveFile('zenit-'+ymd(new Date)+'.ics',buildIcs(l),'text/calendar;charset=utf-8');ioMsg(tr('Exported {0}.',nev(l.length)))};
+$('#exjson').onclick=()=>{const l=data.events;if(!l.length)return ioMsg(tr('There are no events to export yet.'));
+  saveFile('zenit-'+ymd(new Date)+'.json',buildJson(l),'application/json');ioMsg(tr('Exported {0}.',nev(l.length)))};
+
+/* .ics reading: folded lines, all-day / UTC / floating / TZID times, and the common repeat rules. */
+function zoned(Y,Mo,D,H,Mi,S,tz){ // a wall-clock time in a named time zone → the real moment
+  try{
+    const f=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'});
+    const off=t=>{const p=Object.fromEntries(f.formatToParts(new Date(t)).map(x=>[x.type,x.value]));return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second)-t};
+    const g=Date.UTC(Y,Mo,D,H,Mi,S);let t=g-off(g);t=g-off(t);return new Date(t);
+  }catch{return new Date(Y,Mo,D,H,Mi,S)}
+}
+function icsWhen(x){
+  const m=/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?$/i.exec(String(x.v).trim());if(!m)return null;
+  const Y=+m[1],Mo=+m[2]-1,D=+m[3];
+  if(m[4]===undefined)return{d:new Date(Y,Mo,D),allDay:true};
+  const H=+m[4],Mi=+m[5],S=+(m[6]||0);
+  if(m[7])return{d:new Date(Date.UTC(Y,Mo,D,H,Mi,S)),allDay:false};
+  return{d:x.p&&x.p.TZID?zoned(Y,Mo,D,H,Mi,S,x.p.TZID):new Date(Y,Mo,D,H,Mi,S),allDay:false};
+}
+function icsDur(v){
+  const m=/^(-)?P(?:(\d+)W)?(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$/i.exec(String(v).trim());if(!m)return 36e5;
+  return(m[1]?-1:1)*(((+m[2]||0)*7+(+m[3]||0))*864e5+(+m[4]||0)*36e5+(+m[5]||0)*6e4+(+m[6]||0)*1e3)||36e5;
+}
+function expandRule(s,e,allDay,rrule,ex,lo,hi){ // repeats of one event inside a window; DAILY, WEEKLY, MONTHLY and YEARLY
+  const r={};for(const part of rrule.split(';')){const k=part.indexOf('=');if(k>0)r[part.slice(0,k).toUpperCase()]=part.slice(k+1)}
+  const freq=(r.FREQ||'').toUpperCase(),step=Math.max(1,parseInt(r.INTERVAL)||1),count=parseInt(r.COUNT)||0;
+  if(!['DAILY','WEEKLY','MONTHLY','YEARLY'].includes(freq))return[[s,e]];
+  let untilMs=null;if(r.UNTIL){const u=icsWhen({v:r.UNTIL,p:{}});if(u)untilMs=u.allDay?+day(u.d,1)-1:+u.d}
+  const WD=['SU','MO','TU','WE','TH','FR','SA'];
+  const byday=(r.BYDAY||'').split(',').map(x=>/^([+-]?\d+)?(SU|MO|TU|WE|TH|FR|SA)$/i.exec(x.trim())).filter(Boolean).map(m=>({n:+(m[1]||0),w:WD.indexOf(m[2].toUpperCase())}));
+  const bymd=(r.BYMONTHDAY||'').split(',').filter(Boolean).map(Number),bymo=(r.BYMONTH||'').split(',').filter(Boolean).map(Number);
+  const span=e-s,nd=Math.max(1,Math.round(span/864e5));
+  const mk=(y,m,d)=>{const os=new Date(y,m,d,s.getHours(),s.getMinutes(),s.getSeconds());return[os,allDay?new Date(y,m,d+nd):new Date(+os+span)]};
+  const cand=k=>{
+    if(freq==='DAILY')return[new Date(s.getFullYear(),s.getMonth(),s.getDate()+k*step)];
+    if(freq==='WEEKLY'){
+      const ws=new Date(s.getFullYear(),s.getMonth(),s.getDate()-((s.getDay()+6)%7)+k*step*7);
+      return(byday.length?byday.map(b=>b.w):[s.getDay()]).map(w=>new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+((w+6)%7))).sort((a,b)=>a-b);
+    }
+    if(freq==='MONTHLY'){
+      const f=new Date(s.getFullYear(),s.getMonth()+k*step,1),y=f.getFullYear(),m=f.getMonth(),dim=new Date(y,m+1,0).getDate(),res=[];
+      if(byday.length)for(const b of byday){
+        const ds=[];for(let d=1;d<=dim;d++)if(new Date(y,m,d).getDay()===b.w)ds.push(d);
+        if(!b.n)res.push(...ds);else{const d=b.n>0?ds[b.n-1]:ds[ds.length+b.n];if(d)res.push(d)}
+      }else for(const d of(bymd.length?bymd:[s.getDate()]))res.push(d<0?dim+1+d:d);
+      return res.filter(d=>d>=1&&d<=dim).sort((a,b)=>a-b).map(d=>new Date(y,m,d));
+    }
+    const y=s.getFullYear()+k*step;
+    return(bymo.length?bymo.map(x=>x-1):[s.getMonth()]).flatMap(m=>(bymd.length?bymd:[s.getDate()]).map(d=>new Date(y,m,d<0?new Date(y,m+1,0).getDate()+1+d:d)).filter(x=>x.getMonth()===m)).sort((a,b)=>a-b);
+  };
+  const out=[];let n=0;
+  for(let k=0;k<20000&&out.length<800;k++){
+    let stop=false;
+    for(const d of cand(k)){
+      const[os,oe]=mk(d.getFullYear(),d.getMonth(),d.getDate());
+      if(os<s)continue;
+      if(count&&++n>count){stop=true;break}
+      if(untilMs!==null&&+os>untilMs){stop=true;break}
+      if(os>=hi){stop=true;break}
+      if(oe>lo&&!ex.has(+os))out.push([os,oe]);
+    }
+    if(stop)break;
+  }
+  return out;
+}
+function icsRead(text){
+  const lines=[];for(const raw of text.replace(/\r\n?/g,'\n').split('\n')){if(/^[ \t]/.test(raw)&&lines.length)lines[lines.length-1]+=raw.slice(1);else lines.push(raw)}
+  const evs=[];let cur=null,depth=0,calName='';
+  for(const ln of lines){
+    if(!cur){
+      if(/^BEGIN:VEVENT\s*$/i.test(ln)){cur={};depth=1}
+      else{const m=/^X-WR-CALNAME[^:]*:(.*)$/i.exec(ln);if(m)calName=icsUnesc(m[1]).trim()}
+      continue;
+    }
+    if(/^END:VEVENT\s*$/i.test(ln)){evs.push(cur);cur=null;continue}
+    if(/^BEGIN:/i.test(ln)){depth++;continue}
+    if(/^END:/i.test(ln)){depth--;continue}
+    if(depth>1)continue;
+    const i=ln.indexOf(':');if(i<1)continue;
+    const[name,...ps]=ln.slice(0,i).split(';'),p={};
+    for(const x of ps){const k=x.indexOf('=');if(k>0)p[x.slice(0,k).toUpperCase()]=x.slice(k+1).replace(/^"|"$/g,'')}
+    (cur[name.toUpperCase()]||=[]).push({v:ln.slice(i+1),p});
+  }
+  const first=(o,k)=>o[k]&&o[k][0],val=(o,k)=>{const x=first(o,k);return x?icsUnesc(x.v):''};
+  const overrides=new Set();
+  for(const o of evs)if(o['RECURRENCE-ID']){const r=icsWhen(first(o,'RECURRENCE-ID'));if(r)overrides.add(val(o,'UID')+'|'+(+r.d))}
+  const now=new Date,lo=new Date(now.getFullYear()-1,0,1),hi=new Date(now.getFullYear()+3,0,1),out=[];
+  const fallback=calName&&calName.toLowerCase()!=='zenit'?calName:tr('Imported');
+  for(const o of evs){
+    if(/CANCELLED/i.test(val(o,'STATUS')))continue;
+    const st=icsWhen(first(o,'DTSTART')||{v:''});if(!st)continue;
+    const allDay=st.allDay,s=st.d,en=first(o,'DTEND')?icsWhen(first(o,'DTEND')):null;
+    let e=en?en.d:first(o,'DURATION')?new Date(+s+icsDur(first(o,'DURATION').v)):allDay?day(s,1):new Date(+s+36e5);
+    if(!(e>s))e=allDay?day(s,1):new Date(+s+36e5);
+    const title=val(o,'SUMMARY').trim(),loc=val(o,'LOCATION'),desc=val(o,'DESCRIPTION'),uidv=val(o,'UID')||'n'+h36(title+'|'+(+s));
+    const base=uidv.endsWith('@zenit')?uidv.slice(0,-6):'ics-'+uidv;
+    const cats=(first(o,'CATEGORIES')?first(o,'CATEGORIES').v:'').split(',').map(x=>icsUnesc(x).trim()).filter(Boolean),zc=val(o,'X-ZENIT-CAL').trim();
+    const tpl={title,loc,desc,video:((loc+' '+desc+' '+val(o,'URL')).match(/https:\/\/\S*(?:zoom|teams|meet|webex)\S*/i)||[''])[0],
+      free:/^TRANSPARENT$/i.test(val(o,'TRANSP')),att:(o.ATTENDEE||[]).map(a=>(a.p&&a.p.CN)||a.v.replace(/^mailto:/i,'')).filter(Boolean).slice(0,30),
+      names:zc?[zc]:[...cats,fallback],create:zc||fallback,calId:'',calColor:zc?val(o,'X-ZENIT-COLOR'):''};
+    const ex=new Set((o.EXDATE||[]).flatMap(x=>x.v.split(',').map(v=>icsWhen({v,p:x.p})).filter(Boolean).map(r=>+r.d)));
+    if(first(o,'RRULE')&&!o['RECURRENCE-ID']){
+      for(const[os,oe]of expandRule(s,e,allDay,first(o,'RRULE').v,ex,lo,hi))
+        if(!overrides.has(uidv+'|'+(+os)))out.push({...tpl,gid:base+'-'+(+os),s:os,e:oe,allDay});
+    }else out.push({...tpl,gid:o['RECURRENCE-ID']?base+'-'+(+s):base,s,e,allDay});
+  }
+  return out;
+}
+function jsonRead(text){
+  const bad=()=>Error(tr('That file is not a valid .ics or .json calendar.'));
+  let j;try{j=JSON.parse(text)}catch{throw bad()}
+  const list=Array.isArray(j)?j:j&&Array.isArray(j.events)?j.events:null;if(!list)throw bad();
+  const cals=new Map((j&&Array.isArray(j.calendars)?j.calendars:[]).filter(c=>c&&c.id!=null).map(c=>[String(c.id),c]));
+  const str=x=>typeof x==='string'?x:x&&(x.dateTime||x.date)||'',dayOnly=/^\d{4}-\d{2}-\d{2}$/,out=[];
+  const mkd=v=>dayOnly.test(v)?new Date(v+'T00:00'):new Date(v);
+  for(const o of list){
+    if(!o||typeof o!=='object')continue;
+    const a=str(o.start),b=str(o.end),allDay=typeof o.allDay==='boolean'?o.allDay:dayOnly.test(a),s=mkd(a);
+    if(!a||isNaN(s))continue;
+    let e=b?mkd(b):null;if(!e||isNaN(e)||!(e>s))e=allDay?day(s,1):new Date(+s+36e5);
+    const c=cals.get(String(o.calendar))||cals.get(String(o.calendarId))||null;
+    const calName=(c&&String(c.name||''))||(typeof o.calendar==='string'&&!cals.size?o.calendar:'')||tr('Imported');
+    const title=String(o.title??o.summary??'').trim();
+    out.push({gid:o.id!=null&&o.id!==''?String(o.id).slice(0,200):'imp-'+h36(title+'|'+(+s)+'|'+(+e)+'|'+calName),
+      names:[calName],create:calName,calId:c?String(c.id):'',calColor:c&&c.color||'',
+      title,loc:String(o.location??o.loc??''),desc:String(o.description??o.desc??''),
+      att:Array.isArray(o.attendees)?o.attendees.map(x=>typeof x==='string'?x:x&&(x.displayName||x.email)||'').filter(Boolean):[],
+      video:String(o.video||''),free:!!(o.free||o.transparency==='transparent'),s,e,allDay});
+  }
+  return out;
+}
+function importItems(items){
+  if(!pocket)setPocket(true);
+  const have=new Set(local.events.map(e=>e.gid)),PAL=['#8b3ffc','#0ea5e9','#e11d48','#ca8a04','#0d9488','#7c3aed','#ea580c'],low=x=>String(x||'').trim().toLowerCase();
+  const calFor=it=>{
+    let c=it.calId&&local.cals.find(x=>x.id===it.calId);
+    for(const n of it.names){if(c)break;c=local.cals.find(x=>low(x.name)===low(n))}
+    if(c)return c;
+    const name=String(it.create||tr('Imported')).trim().slice(0,40)||tr('Imported');
+    c={id:/^[\w.@+-]{1,80}$/.test(it.calId)?it.calId:'p-'+h36(name),name,color:/^#[0-9a-f]{3,8}$/i.test(it.calColor)?it.calColor:PAL[local.cals.length%PAL.length],role:'owner'};
+    local.cals.push(c);return c;
+  };
+  let added=0,skipped=0;
+  for(const it of items){
+    if(have.has(it.gid)){skipped++;continue}
+    const cal=calFor(it);
+    local.events.push({cal,gid:it.gid,allDay:!!it.allDay,s:it.s,e:it.e,title:(it.title||tr('(No title)')).slice(0,200),loc:(it.loc||'').slice(0,200),desc:(it.desc||'').slice(0,1000),
+      att:(it.att||[]).slice(0,30).map(x=>String(x).slice(0,80)),video:url(it.video),link:'',free:!!it.free,made:new Date().toISOString()});
+    have.add(it.gid);added++;
+  }
+  saveLocal();render();return{added,skipped};
+}
+$('#imics').onclick=$('#imjson').onclick=()=>{const f=$('#ifile');f.accept='.ics,.ical,.icalendar,.json,text/calendar,application/json';f.click()};
+$('#ifile').onchange=async ev=>{
+  const f=ev.target.files[0];ev.target.value='';if(!f)return;
+  if(f.size>8e6)return ioMsg(tr('That file is too large (8 MB maximum).'));
+  try{
+    const text=await f.text(),items=/BEGIN:VCALENDAR/i.test(text)?icsRead(text):jsonRead(text);
+    if(!items.length)return ioMsg(tr('No events were found in that file.'));
+    const r=importItems(items);ioCount();
+    ioMsg(tr('Imported {0}.',nev(r.added))+(r.skipped?' '+tr('{0} were already in Pocket Mode.',r.skipped):''));
+  }catch(err){ioMsg(err.message)}
+};
+
+/* LANGUAGE: English or Spanish on the same page. Static text is collected once and swapped; dynamic text uses tr(). */
+const TX=[],AT=[],ATTRS=['title','placeholder','aria-label','data-ask'];
+function collect(){
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/\S/.test(n.nodeValue)&&!n.parentElement.closest('script,style,[data-l]')?1:2});
+  for(let n;n=w.nextNode();)TX.push([n,n.nodeValue]);
+  document.querySelectorAll('[title],[placeholder],[aria-label],[data-ask]').forEach(el=>{if(el.closest('[data-l]'))return;const o={};for(const a of ATTRS)if(el.hasAttribute(a))o[a]=el.getAttribute(a);AT.push([el,o])});
+}
+function applyLang(){
+  document.documentElement.lang=LANG;
+  for(const[n,o]of TX){const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(o),v=LANG==='es'&&ES[m[2].replace(/\s+/g,' ')];n.nodeValue=v?m[1]+v+m[3]:o}
+  for(const[el,o]of AT)for(const a in o){const v=LANG==='es'&&ES[o[a].replace(/\s+/g,' ')];el.setAttribute(a,v||o[a])}
+  document.title=LANG==='es'?'Zenit · Claridad al instante':'Zenit · Instant schedule clarity';
+  document.querySelector('meta[name=description]').content=LANG==='es'?'Mira hoy, esta semana, este mes y todo el año desde tu Google Calendar.':'See today, this week, this month and the whole year from your Google Calendar.';
+  document.querySelectorAll('#lang a').forEach(a=>a.setAttribute('aria-current',String(a.getAttribute('lang')===LANG)));
+  status();theme(document.documentElement.classList.contains('dark'));voiceBtn();aiBtn();
+}
+function setLang(l){
+  if(l===LANG)return;LANG=l;store.set('lang',l);stopVoice();
+  applyLang();if(pocket){nameCals();data=local}say(pocket?tr('Pocket Mode: everything you add is saved in this browser.'):savedNote());render();
+  if($('#sug').open)drawSug();
+}
+document.querySelectorAll('#lang a').forEach(a=>a.onclick=e=>{e.preventDefault();setLang(a.getAttribute('lang'))});
+collect();applyLang();
+restoreCal();say(savedNote());render();
+if(store.get('mode')==='pocket')setPocket(true);
+aiReturn();
+</script>
+</body>
+</html>
