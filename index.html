@@ -11,9 +11,9 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Zenit">
 <meta property="og:url" content="https://easylandx.github.io/pol/"><meta property="og:title" content="Zenit · Instant schedule clarity">
 <meta property="og:description" content="See today, this week, this month and the whole year from your Google Calendar.">
-<meta property="og:image" content="https://easylandx.github.io/pol/og-image.png?v=4"><meta property="og:image:secure_url" content="https://easylandx.github.io/pol/og-image.png?v=4"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://easylandx.github.io/pol/og-image.png?v=5"><meta property="og:image:secure_url" content="https://easylandx.github.io/pol/og-image.png?v=5"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_US">
 <meta property="og:image:alt" content="Zenit: Instant schedule clarity. Calendar with Today, This Week and This Month">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Zenit · Instant schedule clarity"><meta name="twitter:description" content="See today, this week, this month and the whole year from your Google Calendar."><meta name="twitter:image" content="https://easylandx.github.io/pol/og-image.png?v=4">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Zenit · Instant schedule clarity"><meta name="twitter:description" content="See today, this week, this month and the whole year from your Google Calendar."><meta name="twitter:image" content="https://easylandx.github.io/pol/og-image.png?v=5">
 <meta name="theme-color" content="#8b3ffc"><meta name="apple-mobile-web-app-title" content="Zenit">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
@@ -1978,6 +1978,7 @@ collect();applyLang();
 restoreCal();say(savedNote());render();
 if(store.get('mode')==='pocket')setPocket(true);
 aiReturn();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
 </html>

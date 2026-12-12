@@ -1,0 +1,33 @@
+{
+  "id": "/pol/",
+  "name": "Zenit · Instant schedule clarity",
+  "short_name": "Zenit",
+  "description": "See today, this week, this month and the whole year from your Google Calendar.",
+  "lang": "en",
+  "start_url": "/pol/",
+  "scope": "/pol/",
+  "display": "standalone",
+  "background_color": "#fff4fa",
+  "theme_color": "#8b3ffc",
+  "categories": [
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
